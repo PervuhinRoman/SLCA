@@ -1,5 +1,7 @@
 """Student list, creation and editing (FR-01–FR-03, SEC-09, SEC-10)."""
+import json
 import re
+from hashlib import sha256
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -7,6 +9,7 @@ from fastapi.responses import RedirectResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+from starlette.datastructures import FormData
 
 from app.db.models import AuditLog, Student, User
 from app.security import get_db, hash_password, require_roles
@@ -142,17 +145,27 @@ async def student_create(request: Request,
     return RedirectResponse("/students?created=1", status_code=303)
 
 
-def _student_values(student: Student) -> dict[str, str]:
-    return {
+def _edit_context(user: User, student: Student) -> dict[str, object]:
+    values = {
         "last_name": student.last_name,
         "first_name": student.first_name,
         "patronymic": student.patronymic or "",
         "admission_year": str(student.admission_year),
         "education_form": student.education_form,
         "group_name": student.group_name,
-        "login": "",
-        "password": "",
     }
+    snapshot = json.dumps([str(student.id), values], sort_keys=True).encode("utf-8")
+    return {
+        "current_user": user,
+        "student_id": student.id,
+        "values": values,
+        "edit_version": sha256(snapshot).hexdigest(),
+        "errors": {},
+    }
+
+
+async def _read_edit_form(request: Request) -> FormData:
+    return await request.form()
 
 
 @router.get("/students/{student_id}/edit")
@@ -162,30 +175,31 @@ def student_edit_form(student_id: UUID, request: Request,
     student = db.get(Student, student_id)
     if student is None:
         raise HTTPException(status_code=404)
-    return templates.TemplateResponse(request, "students/edit.html", {
-        "current_user": user,
-        "values": _student_values(student),
-        "errors": {},
-        "student_id": student.id,
-    })
+    return templates.TemplateResponse(request, "students/edit.html", _edit_context(user, student))
 
 
 @router.post("/students/{student_id}/edit")
-async def student_update(student_id: UUID, request: Request,
-                         user: User = Depends(require_roles("administrator")),
-                         db: Session = Depends(get_db)):
-    student = db.get(Student, student_id)
+def student_update(student_id: UUID, request: Request,
+                   user: User = Depends(require_roles("administrator")),
+                   db: Session = Depends(get_db),
+                   form: FormData = Depends(_read_edit_form)):
+    # Hold the row lock from the version check through the write and audit.
+    student = db.get(Student, student_id, with_for_update=True)
     if student is None:
         raise HTTPException(status_code=404)
-    values = _values(await request.form())
+    context = _edit_context(user, student)
+    if form.get("edit_version") != context["edit_version"]:
+        return templates.TemplateResponse(
+            request, "students/edit.html", context | {"conflict": True}, status_code=409
+        )
+
+    values = _values(form)
     errors = validate(values, with_account=False)
     if errors:
-        return templates.TemplateResponse(request, "students/edit.html", {
-            "current_user": user,
-            "values": values,
-            "errors": errors,
-            "student_id": student.id,
-        }, status_code=400)
+        return templates.TemplateResponse(
+            request, "students/edit.html", context | {"values": values, "errors": errors},
+            status_code=400,
+        )
 
     student.last_name = values["last_name"]
     student.first_name = values["first_name"]

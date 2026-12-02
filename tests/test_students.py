@@ -218,8 +218,11 @@ def test_admin_edits_student_and_writes_audit(admin, database):
     form = admin.get(f"/students/{student_id}/edit")
     assert form.status_code == 200
     assert "241-3211" in form.text
+    edit_version = form.context["edit_version"]
+    assert f'name="edit_version" value="{edit_version}"' in form.text
 
     response = admin.post(f"/students/{student_id}/edit", data={
+        "edit_version": edit_version,
         "last_name": "Иванов",
         "first_name": "Иван",
         "patronymic": "Иванович",
@@ -247,8 +250,11 @@ def test_edit_validation_keeps_old_values(admin, database):
     assert admin.post("/students/new", data=STUDENT_FORM,
                       follow_redirects=False).status_code == 303
     student_id = _student_id(database, "Иванов")
+    edit_url = f"/students/{student_id}/edit"
+    edit_version = admin.get(edit_url).context["edit_version"]
 
-    response = admin.post(f"/students/{student_id}/edit", data={
+    response = admin.post(edit_url, data={
+        "edit_version": edit_version,
         "last_name": "Иванов",
         "first_name": "Иван",
         "patronymic": "",
@@ -258,8 +264,50 @@ def test_edit_validation_keeps_old_values(admin, database):
     })
     assert response.status_code == 400
     assert "от 1900" in response.text
+    assert response.context["edit_version"] == edit_version
     with transaction(database) as session:
         assert session.get(Student, student_id).group_name == "241-3211"
+
+
+def test_stale_edit_preserves_newer_values_and_does_not_write_audit(admin, database):
+    assert admin.post("/students/new", data=STUDENT_FORM,
+                      follow_redirects=False).status_code == 303
+    student_id = _student_id(database, "Иванов")
+    edit_url = f"/students/{student_id}/edit"
+    first_form = admin.get(edit_url)
+    second_form = admin.get(edit_url)
+    first_version = first_form.context["edit_version"]
+    second_version = second_form.context["edit_version"]
+    assert first_version == second_version
+
+    first_save = admin.post(edit_url, data={
+        **first_form.context["values"], "edit_version": first_version,
+        "group_name": "241-9999",
+    }, follow_redirects=False)
+    assert first_save.status_code == 303
+
+    stale_save = admin.post(edit_url, data={
+        **second_form.context["values"], "edit_version": second_version,
+        "first_name": "Пётр",
+    }, follow_redirects=False)
+    assert stale_save.status_code == 409
+    assert "Форма устарела" in stale_save.text
+    assert stale_save.context["values"]["group_name"] == "241-9999"
+    assert stale_save.context["values"]["first_name"] == "Иван"
+    assert count(database, AuditLog) == 2  # Creation and the first save.
+    with transaction(database) as session:
+        assert session.get(Student, student_id).group_name == "241-9999"
+
+    retry = admin.post(edit_url, data={
+        **stale_save.context["values"], "edit_version": stale_save.context["edit_version"],
+        "first_name": "Пётр",
+    }, follow_redirects=False)
+    assert retry.status_code == 303
+    with transaction(database) as session:
+        student = session.get(Student, student_id)
+        assert student.first_name == "Пётр"
+        assert student.group_name == "241-9999"
+    assert count(database, AuditLog) == 3
 
 
 def test_teacher_and_student_cannot_edit(client, database):

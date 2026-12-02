@@ -9,11 +9,16 @@
   <a class="button" href="/students">К списку</a>
 </div>
 
-{% if errors %}
+{% if conflict %}
+<div class="alert" role="alert">
+  Форма устарела. Показаны актуальные данные. Внесите свои изменения повторно.
+</div>
+{% elif errors %}
 <div class="alert" role="alert">Изменения не сохранены. Исправьте отмеченные поля.</div>
 {% endif %}
 
 <form method="post" action="/students/{{ student_id }}/edit" class="form card">
+  <input type="hidden" name="edit_version" value="{{ edit_version }}">
   <h2>Сведения о студенте</h2>
 
   <label for="last_name">Фамилия</label>
