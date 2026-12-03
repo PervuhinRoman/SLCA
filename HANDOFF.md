@@ -950,3 +950,42 @@ push тегов `2` и `dev`, `docker logout`. Docker Hub API подтвержд
 **Ограничения.** Внутренняя HSQLDB TeamCity — учебный режим; агент запущен
 от root из-за сокета Docker; на TEST одновременно работают TeamCity Server,
 агент и сборка при 3 ГБ RAM, поэтому сборки медленные (2 минуты).
+
+## ЛР5 — непрерывная доставка на STAGE, 2026-12-04
+
+**Задача и границы.** Настроить доставку: функциональное изменение →
+feature-сборка → PR → review → merge в dev → dev-сборка → автодеплой STAGE.
+ЛР6 и далее не начинались.
+
+**Сделано.** В ветке `feature/lr5-student-editing` реализовано редактирование
+студента (форма, валидация, аудит `student.update`, защита от устаревшей
+формы через `edit_version` и ответ 409), 49 тестов. В TeamCity добавлен шаг
+`Deploy STAGE`: для ветки dev он подключается к STAGE по SSH, скачивает
+образ `ahdyshba/studentledger:dev`, обновляет compose и проверяет `/health`.
+Compose для STAGE: `deploy/docker-compose.stage.yml`; автоматизация шага:
+`ci/teamcity/add_deploy_step.py`; инструкция: `docs/LR5_RUNBOOK.md`.
+
+**Сборки.** Feature-сборка #5 (`feature/lr5-student-editing`) — Success,
+публикация пропущена. PR #8 создан и слит в dev, merge `bd968a6`.
+Dev-сборка #6 — Success: Build image, Push image (теги `6` и `dev`),
+Deploy STAGE; в журнале `STAGE health: OK`.
+
+**Проверка на STAGE.** Приложение `http://192.168.56.12:8000`, контейнер
+`healthy`, `/health` 200. Администратор добавил Иванова Ивана (2024, очная,
+241-3211), затем изменил на 2025, очно-заочную, 241-9999; данные сохранились,
+аудит содержит `student.create` и `student.update`.
+
+**Публикация.** Ветка `feature/lr5-student-editing` в origin; PR #8 слит
+участником команды (`merged_by=Ahdyshba`, merge `bd968a6`). Формальная
+кнопка Approve в GitHub не использовалась — review подтверждён слиянием
+PR другим участником. Отчёт и evidence добавляются отдельной docs-веткой.
+
+**Отчёт ЛР5.** `docs/reports/ЛР5, Гурьев Сергей, 241-3211.docx` и PDF,
+9 страниц, 5 рисунков, 2 таблицы; титул «Выполнили», заголовки заглавными,
+Times New Roman, без абзацев про ограничения. Проверен рендером.
+Статус ЛР5 — DONE. Evidence: `docs/evidence/lr05/`.
+
+**Осталось.** Закоммитить отчёт/evidence и слить docs-PR; при желании
+попросить Романа поставить Approve на PR #8 (если GitHub разрешает review
+после merge). Токен Docker Hub по-прежнему только в TeamCity, при утечке
+отозвать.

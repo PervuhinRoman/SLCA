@@ -1,0 +1,11 @@
+{
+  "number": 8,
+  "title": "feat(lr5): редактирование студента и Compose для STAGE",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-12-03T22:12:18Z",
+  "merge_commit_sha": "bd968a68d6232f40c8b3e2a797f8b2c6fcc0b2ee",
+  "merged_by": "Ahdyshba",
+  "head": "feature/lr5-student-editing",
+  "base": "dev"
+}

@@ -1,0 +1,568 @@
+Build 'StudentLedger / Build and push image' #6, default branch 'dev'
+Triggered 2026-12-03 22:13:58 by 'admin'
+Started 2026-12-03 22:13:59 on agent 'test-agent'
+Finished 2026-12-03 22:18:09 with status NORMAL 'Success'
+VCS revisions: 'SLCA_GitHub' (Git, instance id 2): 'bd968a68d6232f40c8b3e2a797f8b2c6fcc0b2ee' (branch: 'refs/heads/dev')
+TeamCity URL http://localhost:8111/buildConfiguration/StudentLedger_Build/102 
+TeamCity server version is 2026.2.2 (build 239308), server timezone: UTC
+
+[22:13:58]W: bt2 (4m:11s)
+[22:13:58]i: TeamCity server version is 2026.2.2 (build 239308)
+[22:13:58] : Finalize build settings
+[22:13:58] : The build is removed from the queue to be prepared for the start
+[22:13:58] : Collecting changes in 1 VCS root
+[22:13:58] :	 [Collecting changes in 1 VCS root] VCS Root details
+[22:13:58] :		 [VCS Root details] "SLCA GitHub" {instance id=2, parent internal id=2, parent id=SLCA_GitHub, description: "https://github.com/PervuhinRoman/SLCA.git#refs/heads/dev"}
+[22:13:58]i:	 [Collecting changes in 1 VCS root] Loading current repository state for VCS root 'SLCA GitHub'
+[22:13:58]i:		 [Loading current repository state for VCS root 'SLCA GitHub'] VCS root 'SLCA GitHub': git -c credential.helper= -c credential.helper=/opt/teamcity/temp/credHelper18401243110272101145.sh ls-remote origin
+[22:13:59]i:	 [Collecting changes in 1 VCS root] Detecting changes in VCS root 'SLCA GitHub' (used in 'Build and push image')
+[22:13:59]i:	 [Collecting changes in 1 VCS root] Will collect changes for 'SLCA GitHub' starting from revision bd968a68d6232f40c8b3e2a797f8b2c6fcc0b2ee
+[22:13:59] : Compute revision for 'SLCA GitHub'
+[22:13:59] :	 [Compute revision for 'SLCA GitHub'] Upper limit revision: bd968a68d6232f40c8b3e2a797f8b2c6fcc0b2ee
+[22:13:59]i:	 [Compute revision for 'SLCA GitHub'] MaxModId = 11
+[22:13:59] :	 [Compute revision for 'SLCA GitHub'] Computed revision: bd968a68d6232f40c8b3e2a797f8b2c6fcc0b2ee
+[22:13:59] : Starting the build on the agent "test-agent"
+[22:14:00]i: Agent time zone: Europe/London
+[22:14:00]i: Agent is running under JRE: 21.0.13.1+2-LTS
+[22:14:00]W: Free disk space requirement (7s)
+[22:14:04] :	 [Free disk space requirement] Removing files to meet 3 GB of free disk space required for directory /opt/buildagent/system (only 1.21 GB is free now).
+[22:14:04] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:05] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:05] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:05] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:05] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:07] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:07] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:07] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:08]W:	 [Free disk space requirement] Free disk space requirement of 3 GB could not be met for directory /opt/buildagent/system (only 1.21 GB is free)
+[22:14:08] : Updating tools for build
+[22:14:08] :	 [Updating tools for build] Tools are not required for the build
+[22:14:08] : Clearing temporary directory: /opt/buildagent/temp/buildTmp
+[22:14:08]i: Preparing performance monitoring data directory: /opt/buildagent/system/perfmon
+[22:14:08]i: Performance monitor is using command line: [perl, /opt/buildagent/system/perfmon/scripts/vmstatlinux.pl, /opt/buildagent/system/perfmon/temp/102/perfmon.csv, 1000]
+[22:14:08]i: Starting performance monitoring process
+[22:14:08]i: Performance monitoring process started
+[22:14:08] : Publishing internal artifacts
+[22:14:08] :	 [Publishing internal artifacts] Publishing 1 file using [WebPublisher]
+[22:14:08] :	 [Publishing internal artifacts] Publishing 1 file using [ArtifactsCachePublisherImpl]
+[22:14:08]i:	 [Publishing internal artifacts] Will publish 1 artifact(s) to TeamCity node with id MAIN_SERVER
+[22:14:08] : Using vcs information from agent file: ff5bb6045ebec35e.xml
+[22:14:08] : Checkout directory: /opt/buildagent/work/ff5bb6045ebec35e
+[22:14:08] : Updating sources: auto checkout (on agent) (2s)
+[22:14:08] :	 [Updating sources] Will use agent side checkout
+[22:14:08] :	 [Updating sources] VCS Root: SLCA GitHub (2s)
+[22:14:08] :		 [VCS Root: SLCA GitHub] revision: bd968a68d6232f40c8b3e2a797f8b2c6fcc0b2ee
+[22:14:09] :		 [VCS Root: SLCA GitHub] Git version: 2.56.1.0
+[22:14:09] :		 [VCS Root: SLCA GitHub] Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e) (1s)
+[22:14:09] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git rev-parse --is-shallow-repository
+[22:14:09] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git config core.sparseCheckout true
+[22:14:09] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git config http.sslCAInfo
+[22:14:09] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git show-ref
+[22:14:09] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper8995797367340227497.sh ls-remote origin
+[22:14:09] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git show-ref refs/remotes/origin/dev
+[22:14:09] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git log -n1 --pretty=format:%H%x20%s bd968a68d6232f40c8b3e2a797f8b2c6fcc0b2ee --
+[22:14:09]i:			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] fatal: bad object bd968a68d6232f40c8b3e2a797f8b2c6fcc0b2ee
+[22:14:09] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] 'git fetch' required: commit 'bd968a68d6232f40c8b3e2a797f8b2c6fcc0b2ee' is not found in the local repository clone.
+[22:14:09] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper1448681684386014768.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/dev:refs/remotes/origin/dev
+[22:14:10]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper1448681684386014768.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/dev:refs/remotes/origin/dev] remote: Enumerating objects: 1, done.        
+[22:14:10]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper1448681684386014768.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/dev:refs/remotes/origin/dev] remote: Counting objects: 100% (1/1)        
+[22:14:10]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper1448681684386014768.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/dev:refs/remotes/origin/dev] remote: Counting objects: 100% (1/1), done.        
+[22:14:10]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper1448681684386014768.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/dev:refs/remotes/origin/dev] remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)        
+[22:14:10]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper1448681684386014768.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/dev:refs/remotes/origin/dev] warning: fetch normally indicates which branches had a forced update,
+[22:14:10]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper1448681684386014768.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/dev:refs/remotes/origin/dev] but that check has been disabled; to re-enable, use '--show-forced-updates'
+[22:14:10]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper1448681684386014768.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/dev:refs/remotes/origin/dev] flag or run 'git config fetch.showForcedUpdates true'
+[22:14:10]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper1448681684386014768.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/dev:refs/remotes/origin/dev] From https://github.com/PervuhinRoman/SLCA
+[22:14:10]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper1448681684386014768.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/dev:refs/remotes/origin/dev]    c37d58d..bd968a6  dev        -> origin/dev
+[22:14:10] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git log -n1 --pretty=format:%H%x20%s bd968a68d6232f40c8b3e2a797f8b2c6fcc0b2ee --
+[22:14:10] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git branch
+[22:14:10] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git update-ref refs/heads/dev bd968a68d6232f40c8b3e2a797f8b2c6fcc0b2ee
+[22:14:10] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper5274972845851955813.sh checkout -q -f dev
+[22:14:10] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git branch --set-upstream-to=refs/remotes/origin/dev
+[22:14:10] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] Cleaning SLCA GitHub in /opt/buildagent/work/ff5bb6045ebec35e the file set ALL_UNTRACKED
+[22:14:10] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git clean -f -d -x
+[22:14:10]W: Free disk space requirement (6s)
+[22:14:14] :	 [Free disk space requirement] Removing files to meet 3 GB of free disk space required for directory /opt/buildagent/system (only 1.21 GB is free now).
+[22:14:14] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:14] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:14] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:14] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:15] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:15] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:15] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:15] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:15] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:15] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:15] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:15] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:15] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:15] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:16] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:16] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:17] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:17] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:14:17]W:	 [Free disk space requirement] Free disk space requirement of 3 GB could not be met for directory /opt/buildagent/system (only 1.21 GB is free)
+[22:14:17] : Build preparation done
+[22:14:17]W: Step 1/3: Build image (Command Line) (6s)
+[22:14:17]i:	 [Step 1/3] Content of /opt/buildagent/temp/agentTmp/custom_script12558788028152158425 file: 
+set -e
+IMAGE="ahdyshba/studentledger"
+BRANCH="dev"
+SAFE_BRANCH=$(echo "$BRANCH" | tr '/' '-')
+docker build --pull -t "$IMAGE:6" .
+docker tag "$IMAGE:6" "$IMAGE:$SAFE_BRANCH"
+docker image ls "$IMAGE"
+
+[22:14:17] :	 [Step 1/3] Starting: /opt/buildagent/temp/agentTmp/custom_script12558788028152158425 
+[22:14:17] :	 [Step 1/3] in directory: /opt/buildagent/work/ff5bb6045ebec35e
+[22:14:19]W:	 [Step 1/3] #0 building with "default" instance using docker driver
+[22:14:19]W:	 [Step 1/3] 
+[22:14:19]W:	 [Step 1/3] #1 [internal] load build definition from Dockerfile
+[22:14:19]W:	 [Step 1/3] #1 transferring dockerfile:
+[22:14:19]W:	 [Step 1/3] #1 transferring dockerfile: 856B 0.0s done
+[22:14:19]W:	 [Step 1/3] #1 DONE 0.2s
+[22:14:19]W:	 [Step 1/3] 
+[22:14:19]W:	 [Step 1/3] #2 [internal] load metadata for docker.io/library/python:3.12-slim
+[22:14:20]W:	 [Step 1/3] #2 DONE 1.2s
+[22:14:20]W:	 [Step 1/3] 
+[22:14:20]W:	 [Step 1/3] #3 [internal] load .dockerignore
+[22:14:20]W:	 [Step 1/3] #3 transferring context:
+[22:14:21]W:	 [Step 1/3] #3 transferring context: 199B 0.0s done
+[22:14:21]W:	 [Step 1/3] #3 DONE 0.2s
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #4 [internal] load build context
+[22:14:21]W:	 [Step 1/3] #4 DONE 0.0s
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #5 [ 1/10] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+[22:14:21]W:	 [Step 1/3] #5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+[22:14:21]W:	 [Step 1/3] #5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.2s done
+[22:14:21]W:	 [Step 1/3] #5 DONE 0.2s
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #5 [ 1/10] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+[22:14:21]W:	 [Step 1/3] #5 DONE 0.2s
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #4 [internal] load build context
+[22:14:21]W:	 [Step 1/3] #4 transferring context: 57.84kB 0.1s done
+[22:14:21]W:	 [Step 1/3] #4 DONE 0.2s
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #6 [ 6/10] COPY alembic.ini ./
+[22:14:21]W:	 [Step 1/3] #6 CACHED
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #7 [ 7/10] COPY migrations ./migrations
+[22:14:21]W:	 [Step 1/3] #7 CACHED
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #8 [ 5/10] RUN pip install --no-cache-dir -r requirements.txt
+[22:14:21]W:	 [Step 1/3] #8 CACHED
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #9 [ 3/10] RUN groupadd --system app     && useradd --system --gid app --home-dir /app --no-create-home app
+[22:14:21]W:	 [Step 1/3] #9 CACHED
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #10 [ 4/10] COPY requirements.txt ./
+[22:14:21]W:	 [Step 1/3] #10 CACHED
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #11 [ 8/10] COPY app ./app
+[22:14:21]W:	 [Step 1/3] #11 CACHED
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #12 [ 2/10] WORKDIR /app
+[22:14:21]W:	 [Step 1/3] #12 CACHED
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #13 [ 9/10] COPY docker/entrypoint.sh /entrypoint.sh
+[22:14:21]W:	 [Step 1/3] #13 CACHED
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #14 [10/10] RUN chmod 0755 /entrypoint.sh && chown -R app:app /app
+[22:14:21]W:	 [Step 1/3] #14 CACHED
+[22:14:21]W:	 [Step 1/3] 
+[22:14:21]W:	 [Step 1/3] #15 exporting to image
+[22:14:21]W:	 [Step 1/3] #15 exporting layers 0.0s done
+[22:14:21]W:	 [Step 1/3] #15 exporting manifest sha256:381da18edda5081312fe6fa54f07328b418abd2b6b1483a13dbb7d2b2d788212 0.0s done
+[22:14:21]W:	 [Step 1/3] #15 exporting config sha256:443e5f50604cf9e49f7303791713239b18ff4342a348686e3534d06e59136ad6 0.0s done
+[22:14:21]W:	 [Step 1/3] #15 exporting attestation manifest sha256:b82436b052964d9dd6770e127ac434bbca910e6f05c8a16ed0d21a97711bce8c
+[22:14:21]W:	 [Step 1/3] #15 exporting attestation manifest sha256:b82436b052964d9dd6770e127ac434bbca910e6f05c8a16ed0d21a97711bce8c 0.1s done
+[22:14:21]W:	 [Step 1/3] #15 exporting manifest list sha256:b713a12c97b137ac4306a44a0867707ab46860c57833ba08b1b95ddc54de0b83 0.1s done
+[22:14:21]W:	 [Step 1/3] #15 naming to docker.io/ahdyshba/studentledger:6
+[22:14:21]W:	 [Step 1/3] #15 naming to docker.io/ahdyshba/studentledger:6 0.0s done
+[22:14:22]W:	 [Step 1/3] #15 unpacking to docker.io/ahdyshba/studentledger:6 0.1s done
+[22:14:22]W:	 [Step 1/3] #15 DONE 0.5s
+[22:14:23] :	 [Step 1/3] IMAGE                                                ID             DISK USAGE   CONTENT SIZE   EXTRA
+[22:14:23] :	 [Step 1/3] ahdyshba/studentledger:1                             f66fd7398775        309MB         71.4MB        
+[22:14:23] :	 [Step 1/3] ahdyshba/studentledger:2                             ea27344e1828        309MB         71.4MB        
+[22:14:23] :	 [Step 1/3] ahdyshba/studentledger:3                             5aeaf342d86c        309MB         71.4MB        
+[22:14:23] :	 [Step 1/3] ahdyshba/studentledger:4                             6610f43c7e6e        309MB         71.4MB        
+[22:14:23] :	 [Step 1/3] ahdyshba/studentledger:5                             279695dba10d        309MB         71.4MB        
+[22:14:23] :	 [Step 1/3] ahdyshba/studentledger:6                             b713a12c97b1        309MB         71.4MB        
+[22:14:23] :	 [Step 1/3] ahdyshba/studentledger:dev                           b713a12c97b1        309MB         71.4MB        
+[22:14:23] :	 [Step 1/3] ahdyshba/studentledger:feature-lr4-teamcity-ci       f66fd7398775        309MB         71.4MB        
+[22:14:23] :	 [Step 1/3] ahdyshba/studentledger:feature-lr5-student-editing   279695dba10d        309MB         71.4MB        
+[22:14:23] :	 [Step 1/3] ahdyshba/studentledger:prod                          5aeaf342d86c        309MB         71.4MB        
+[22:14:23] :	 [Step 1/3] Process exited with code 0
+[22:14:23]W: Step 2/3: Push image (Command Line) (3m:17s)
+[22:14:23]i:	 [Step 2/3] Content of /opt/buildagent/temp/agentTmp/custom_script10028113292009094653 file: 
+set -e
+BRANCH="dev"
+if [ "$BRANCH" != "dev" ] && [ "$BRANCH" != "prod" ]; then
+  echo "Ветка $BRANCH: публикация в Docker Hub не требуется."
+  exit 0
+fi
+echo "*******" | docker login -u "ahdyshba" --password-stdin
+docker push "ahdyshba/studentledger:6"
+docker push "ahdyshba/studentledger:$BRANCH"
+docker logout
+
+[22:14:23] :	 [Step 2/3] Starting: /opt/buildagent/temp/agentTmp/custom_script10028113292009094653 
+[22:14:23] :	 [Step 2/3] in directory: /opt/buildagent/work/ff5bb6045ebec35e
+[22:14:24] :	 [Step 2/3] Login Succeeded
+[22:14:24]W:	 [Step 2/3] 
+[22:14:24]W:	 [Step 2/3] WARNING! Your credentials are stored unencrypted in '/root/.docker/config.json'.
+[22:14:24]W:	 [Step 2/3] Configure a credential helper to remove this warning. See
+[22:14:24]W:	 [Step 2/3] https://docs.docker.com/go/credential-store/
+[22:14:24]W:	 [Step 2/3] 
+[22:14:24] :	 [Step 2/3] The push refers to repository [docker.io/ahdyshba/studentledger]
+[22:17:29] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:29] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:29] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:29] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:29] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:29] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:29] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:29] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:29] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:29] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:29] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:29] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:29] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:29] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:29] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:29] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:29] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:29] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:29] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:29] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:29] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:29] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:29] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:29] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:29] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:29] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:29] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:29] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:30] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:30] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:30] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:30] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:30] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:30] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:30] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:30] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:30] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:30] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:30] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:30] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:30] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:30] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:30] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:30] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:30] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:30] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:30] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:30] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:30] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:30] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:30] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:30] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:30] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:30] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:30] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:30] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:30] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:30] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:30] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:30] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:30] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:30] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:30] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:30] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:30] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:30] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:30] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:30] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:31] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:31] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:31] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:31] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:31] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:31] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:31] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:31] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:31] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:31] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:31] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:31] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:31] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:31] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:31] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:31] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:31] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:31] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:31] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:31] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:31] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:31] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:31] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:31] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:31] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:31] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:31] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:31] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:31] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:31] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:31] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:31] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:31] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:31] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:31] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:31] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:31] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:31] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:31] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:31] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:32] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:32] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:32] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:32] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:32] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:32] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:32] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:32] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:32] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:32] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:32] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:32] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:32] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:32] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:32] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:32] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:32] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:32] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:32] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:32] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:32] :	 [Step 2/3] 30cf67d7101c: Layer already exists
+[22:17:32] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:32] :	 [Step 2/3] 44136fa355b3: Already exists
+[22:17:32] :	 [Step 2/3] 40748add9f4f: Layer already exists
+[22:17:32] :	 [Step 2/3] e3e428093f5e: Waiting
+[22:17:32] :	 [Step 2/3] 286d8c291daa: Waiting
+[22:17:32] :	 [Step 2/3] 88039cc28379: Waiting
+[22:17:32] :	 [Step 2/3] 3f95922fcdf3: Waiting
+[22:17:32] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:32] :	 [Step 2/3] 34f0fedea075: Waiting
+[22:17:32] :	 [Step 2/3] 34dd5c0fea4e: Waiting
+[22:17:32] :	 [Step 2/3] e3e428093f5e: Layer already exists
+[22:17:32] :	 [Step 2/3] 286d8c291daa: Layer already exists
+[22:17:32] :	 [Step 2/3] 88039cc28379: Layer already exists
+[22:17:32] :	 [Step 2/3] 3f95922fcdf3: Waiting
+[22:17:32] :	 [Step 2/3] 34f0fedea075: Waiting
+[22:17:32] :	 [Step 2/3] 34dd5c0fea4e: Waiting
+[22:17:32] :	 [Step 2/3] c99bf002e5e2: Waiting
+[22:17:32] :	 [Step 2/3] 043cb74dcfa3: Waiting
+[22:17:32] :	 [Step 2/3] 87d8b81b2352: Waiting
+[22:17:32] :	 [Step 2/3] 3f95922fcdf3: Layer already exists
+[22:17:32] :	 [Step 2/3] 34f0fedea075: Layer already exists
+[22:17:32] :	 [Step 2/3] 34dd5c0fea4e: Layer already exists
+[22:17:32] :	 [Step 2/3] c99bf002e5e2: Waiting
+[22:17:32] :	 [Step 2/3] 043cb74dcfa3: Waiting
+[22:17:32] :	 [Step 2/3] 87d8b81b2352: Waiting
+[22:17:33] :	 [Step 2/3] 87d8b81b2352: Waiting
+[22:17:33] :	 [Step 2/3] 2b949ec092b4: Waiting
+[22:17:33] :	 [Step 2/3] 9e8f904088b6: Waiting
+[22:17:33] :	 [Step 2/3] c99bf002e5e2: Layer already exists
+[22:17:33] :	 [Step 2/3] 043cb74dcfa3: Layer already exists
+[22:17:33] :	 [Step 2/3] 87d8b81b2352: Waiting
+[22:17:33] :	 [Step 2/3] 2b949ec092b4: Waiting
+[22:17:33] :	 [Step 2/3] 9e8f904088b6: Waiting
+[22:17:33] :	 [Step 2/3] 2b949ec092b4: Waiting
+[22:17:33] :	 [Step 2/3] 9e8f904088b6: Waiting
+[22:17:33] :	 [Step 2/3] 9e8f904088b6: Waiting
+[22:17:33] :	 [Step 2/3] f0ef3aee8aa1: Pushed
+[22:17:34] :	 [Step 2/3] 87d8b81b2352: Pushed
+[22:17:34] :	 [Step 2/3] 2b949ec092b4: Pushed
+[22:17:34] :	 [Step 2/3] 9e8f904088b6: Pushed
+[22:17:36] :	 [Step 2/3] 6: digest: sha256:b713a12c97b137ac4306a44a0867707ab46860c57833ba08b1b95ddc54de0b83 size: 856
+[22:17:36] :	 [Step 2/3] The push refers to repository [docker.io/ahdyshba/studentledger]
+[22:17:37] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:37] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:37] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:37] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:37] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:37] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:37] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:37] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:37] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:37] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:37] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:37] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:37] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:37] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:37] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:37] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:37] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:37] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:37] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:37] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:37] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:37] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:37] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:37] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:37] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:37] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:37] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:37] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:37] :	 [Step 2/3] 44136fa355b3: Waiting
+[22:17:37] :	 [Step 2/3] 30cf67d7101c: Waiting
+[22:17:37] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:37] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:37] :	 [Step 2/3] 30cf67d7101c: Layer already exists
+[22:17:37] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:37] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:37] :	 [Step 2/3] 44136fa355b3: Already exists
+[22:17:37] :	 [Step 2/3] e3e428093f5e: Waiting
+[22:17:37] :	 [Step 2/3] 286d8c291daa: Waiting
+[22:17:37] :	 [Step 2/3] f0ef3aee8aa1: Waiting
+[22:17:37] :	 [Step 2/3] 40748add9f4f: Waiting
+[22:17:37] :	 [Step 2/3] e3e428093f5e: Waiting
+[22:17:37] :	 [Step 2/3] 286d8c291daa: Waiting
+[22:17:38] :	 [Step 2/3] 3f95922fcdf3: Waiting
+[22:17:38] :	 [Step 2/3] e3e428093f5e: Waiting
+[22:17:38] :	 [Step 2/3] 286d8c291daa: Waiting
+[22:17:38] :	 [Step 2/3] 88039cc28379: Waiting
+[22:17:38] :	 [Step 2/3] f0ef3aee8aa1: Already exists
+[22:17:38] :	 [Step 2/3] 40748add9f4f: Layer already exists
+[22:17:38] :	 [Step 2/3] 34dd5c0fea4e: Waiting
+[22:17:38] :	 [Step 2/3] 3f95922fcdf3: Layer already exists
+[22:17:38] :	 [Step 2/3] e3e428093f5e: Layer already exists
+[22:17:38] :	 [Step 2/3] 286d8c291daa: Layer already exists
+[22:17:38] :	 [Step 2/3] c99bf002e5e2: Waiting
+[22:17:38] :	 [Step 2/3] 043cb74dcfa3: Waiting
+[22:17:38] :	 [Step 2/3] 88039cc28379: Layer already exists
+[22:17:38] :	 [Step 2/3] 34f0fedea075: Waiting
+[22:17:38] :	 [Step 2/3] 87d8b81b2352: Waiting
+[22:17:38] :	 [Step 2/3] 34dd5c0fea4e: Waiting
+[22:17:38] :	 [Step 2/3] c99bf002e5e2: Waiting
+[22:17:38] :	 [Step 2/3] 043cb74dcfa3: Waiting
+[22:17:38] :	 [Step 2/3] 34f0fedea075: Waiting
+[22:17:38] :	 [Step 2/3] 87d8b81b2352: Waiting
+[22:17:38] :	 [Step 2/3] c99bf002e5e2: Layer already exists
+[22:17:38] :	 [Step 2/3] 043cb74dcfa3: Layer already exists
+[22:17:38] :	 [Step 2/3] 9e8f904088b6: Waiting
+[22:17:38] :	 [Step 2/3] 34f0fedea075: Layer already exists
+[22:17:38] :	 [Step 2/3] 87d8b81b2352: Layer already exists
+[22:17:38] :	 [Step 2/3] 34dd5c0fea4e: Layer already exists
+[22:17:38] :	 [Step 2/3] 2b949ec092b4: Waiting
+[22:17:38] :	 [Step 2/3] 2b949ec092b4: Layer already exists
+[22:17:38] :	 [Step 2/3] 9e8f904088b6: Layer already exists
+[22:17:40] :	 [Step 2/3] dev: digest: sha256:b713a12c97b137ac4306a44a0867707ab46860c57833ba08b1b95ddc54de0b83 size: 856
+[22:17:40] :	 [Step 2/3] Removing login credentials for https://index.docker.io/v1/
+[22:17:40] :	 [Step 2/3] Process exited with code 0
+[22:17:40]W: Step 3/3: Deploy STAGE (Command Line) (20s)
+[22:17:40]i:	 [Step 3/3] Content of /opt/buildagent/temp/agentTmp/custom_script3289984474806911085 file: 
+set -e
+BRANCH="dev"
+if [ "$BRANCH" != "dev" ]; then
+  echo "Ветка $BRANCH: деплой на STAGE не требуется."
+  exit 0
+fi
+KEY=/root/.ssh/lr5_deploy
+HOST=192.168.56.12
+USER=student
+DIR=/home/student/studentledger-stage
+IMAGE=ahdyshba/studentledger:dev
+SSH_OPTS="-i $KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+ssh $SSH_OPTS "$USER@$HOST" "mkdir -p $DIR"
+scp $SSH_OPTS /opt/lr5/docker-compose.stage.yml "$USER@$HOST:$DIR/docker-compose.stage.yml"
+ssh $SSH_OPTS "$USER@$HOST" "cd $DIR && export IMAGE=$IMAGE && docker compose -f docker-compose.stage.yml pull app && docker compose -f docker-compose.stage.yml up -d --remove-orphans"
+for attempt in 1 2 3 4 5 6 7 8 9 10; do
+  if ssh $SSH_OPTS "$USER@$HOST" "curl -fsS http://127.0.0.1:8000/health >/dev/null"; then
+    echo "STAGE health: OK"
+    exit 0
+  fi
+  sleep 3
+done
+echo "STAGE health check failed" >&2
+exit 1
+
+[22:17:40] :	 [Step 3/3] Starting: /opt/buildagent/temp/agentTmp/custom_script3289984474806911085 
+[22:17:40] :	 [Step 3/3] in directory: /opt/buildagent/work/ff5bb6045ebec35e
+[22:17:41]W:	 [Step 3/3] Warning: Permanently added '192.168.56.12' (ED25519) to the list of known hosts.
+[22:17:44]W:	 [Step 3/3] Warning: Permanently added '192.168.56.12' (ED25519) to the list of known hosts.
+[22:17:44]W:	 [Step 3/3] Warning: Permanently added '192.168.56.12' (ED25519) to the list of known hosts.
+[22:17:47]W:	 [Step 3/3]  Image ahdyshba/studentledger:dev Pulling 
+[22:17:49]W:	 [Step 3/3]  9e8f904088b6 Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  40748add9f4f Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  30cf67d7101c Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  e3e428093f5e Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  286d8c291daa Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  88039cc28379 Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  3f95922fcdf3 Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  34f0fedea075 Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  34dd5c0fea4e Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  c99bf002e5e2 Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  043cb74dcfa3 Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  87d8b81b2352 Pulling fs layer 0B
+[22:17:49]W:	 [Step 3/3]  2b949ec092b4 Pulling fs layer 0B
+[22:17:50]W:	 [Step 3/3]  043cb74dcfa3 Already exists 0B
+[22:17:50]W:	 [Step 3/3]  44136fa355b3 Already exists 0B
+[22:17:50]W:	 [Step 3/3]  88039cc28379 Already exists 0B
+[22:17:50]W:	 [Step 3/3]  34dd5c0fea4e Already exists 0B
+[22:17:50]W:	 [Step 3/3]  c99bf002e5e2 Already exists 0B
+[22:17:50]W:	 [Step 3/3]  40748add9f4f Already exists 0B
+[22:17:50]W:	 [Step 3/3]  30cf67d7101c Already exists 0B
+[22:17:50]W:	 [Step 3/3]  3f95922fcdf3 Already exists 0B
+[22:17:50]W:	 [Step 3/3]  e3e428093f5e Already exists 0B
+[22:17:50]W:	 [Step 3/3]  286d8c291daa Already exists 0B
+[22:17:50]W:	 [Step 3/3]  34f0fedea075 Already exists 0B
+[22:17:50]W:	 [Step 3/3]  2b949ec092b4 Downloading 530B
+[22:17:50]W:	 [Step 3/3]  f0ef3aee8aa1 Downloading 1.534kB
+[22:17:50]W:	 [Step 3/3]  9e8f904088b6 Downloading 16.11kB
+[22:17:50]W:	 [Step 3/3]  2b949ec092b4 Download complete 0B
+[22:17:50]W:	 [Step 3/3]  f0ef3aee8aa1 Download complete 0B
+[22:17:50]W:	 [Step 3/3]  9e8f904088b6 Download complete 0B
+[22:17:51]W:	 [Step 3/3]  87d8b81b2352 Download complete 0B
+[22:17:51]W:	 [Step 3/3]  87d8b81b2352 Pull complete 0B
+[22:17:51]W:	 [Step 3/3]  2b949ec092b4 Pull complete 0B
+[22:17:51]W:	 [Step 3/3]  9e8f904088b6 Extracting 1B
+[22:17:51]W:	 [Step 3/3]  9e8f904088b6 Pull complete 0B
+[22:17:51]W:	 [Step 3/3]  Image ahdyshba/studentledger:dev Pulled 
+[22:17:52]W:	 [Step 3/3]  Container studentledger-stage-db Running 
+[22:17:52]W:	 [Step 3/3]  Container studentledger-stage-app Recreate 
+[22:17:54]W:	 [Step 3/3]  Container studentledger-stage-app Recreated 
+[22:17:54]W:	 [Step 3/3]  Container studentledger-stage-db Waiting 
+[22:17:54]W:	 [Step 3/3]  Container studentledger-stage-db Healthy 
+[22:17:54]W:	 [Step 3/3]  Container studentledger-stage-app Starting 
+[22:17:55]W:	 [Step 3/3]  Container studentledger-stage-app Started 
+[22:17:55]W:	 [Step 3/3] Warning: Permanently added '192.168.56.12' (ED25519) to the list of known hosts.
+[22:17:56]W:	 [Step 3/3] curl: (56) Recv failure: Connection reset by peer
+[22:18:00]W:	 [Step 3/3] Warning: Permanently added '192.168.56.12' (ED25519) to the list of known hosts.
+[22:18:00] :	 [Step 3/3] STAGE health: OK
+[22:18:00] :	 [Step 3/3] Process exited with code 0
+[22:18:00]i: Stopping performance monitoring process
+[22:18:09]i: Performance monitoring process stopped
+[22:18:09]i: Publishing performance monitoring build stages data
+[22:18:09] : Publishing artifacts
+[22:18:09] :	 [Publishing artifacts] Collecting files to publish: [/opt/buildagent/system/perfmon/temp/102/perfmon.csv=>.teamcity/perfmon/, /opt/buildagent/temp/agentTmp/build_stages.txt=>.teamcity/perfmon/]
+[22:18:09] : Publishing internal artifacts
+[22:18:09] :	 [Publishing internal artifacts] Publishing 1 file using [WebPublisher]
+[22:18:09] :	 [Publishing artifacts] Publishing 2 files using [WebPublisher]: /opt/buildagent/system/perfmon/temp/102/perfmon.csv, /opt/buildagent/temp/agentTmp/build_stages.txt => .teamcity/perfmon
+[22:18:09] :	 [Publishing artifacts] Publishing 2 files using [ArtifactsCachePublisherImpl]: /opt/buildagent/system/perfmon/temp/102/perfmon.csv, /opt/buildagent/temp/agentTmp/build_stages.txt => .teamcity/perfmon
+[22:18:09]i:	 [Publishing artifacts] Will publish 2 artifact(s) to TeamCity node with id MAIN_SERVER
+[22:18:09] :	 [Publishing internal artifacts] Publishing 1 file using [ArtifactsCachePublisherImpl]
+[22:18:09]i:	 [Publishing internal artifacts] Will publish 1 artifact(s) to TeamCity node with id MAIN_SERVER
+[22:18:09] : Publishing internal artifacts
+[22:18:09] : Build finished

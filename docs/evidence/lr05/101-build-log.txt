@@ -1,0 +1,421 @@
+Build 'StudentLedger / Build and push image' #5, branch 'feature/lr5-student-editing'
+Triggered 2026-12-03 22:05:44 by 'admin'
+Started 2026-12-03 22:05:50 on agent 'test-agent'
+Finished 2026-12-03 22:07:09 with status NORMAL 'Success'
+VCS revisions: 'SLCA_GitHub' (Git, instance id 2): '6bc184fa76bf2d445c21a27fefa66947b283d212' (branch: 'refs/heads/feature/lr5-student-editing')
+TeamCity URL http://localhost:8111/buildConfiguration/StudentLedger_Build/101 
+TeamCity server version is 2026.2.2 (build 239308), server timezone: UTC
+
+[22:05:45]W: bt2 (1m:23s)
+[22:05:45]i: TeamCity server version is 2026.2.2 (build 239308)
+[22:05:45] : Finalize build settings
+[22:05:46] : The build is removed from the queue to be prepared for the start
+[22:05:46] : Collecting changes in 1 VCS root (1s)
+[22:05:46] :	 [Collecting changes in 1 VCS root] VCS Root details
+[22:05:46] :		 [VCS Root details] "SLCA GitHub" {instance id=2, parent internal id=2, parent id=SLCA_GitHub, description: "https://github.com/PervuhinRoman/SLCA.git#refs/heads/dev"}
+[22:05:46]i:	 [Collecting changes in 1 VCS root] Loading current repository state for VCS root 'SLCA GitHub'
+[22:05:46]i:		 [Loading current repository state for VCS root 'SLCA GitHub'] VCS root 'SLCA GitHub': git -c credential.helper= -c credential.helper=/opt/teamcity/temp/credHelper1635524812869520253.sh ls-remote origin
+[22:05:47]i:	 [Collecting changes in 1 VCS root] Detecting changes in VCS root 'SLCA GitHub' (used in 'Build and push image')
+[22:05:47]i:	 [Collecting changes in 1 VCS root] Will collect changes for 'SLCA GitHub' starting from revision c5aac960d5e605ff8f48214e10178d1461817a3b
+[22:05:47] : Compute revision for 'SLCA GitHub'
+[22:05:47] :	 [Compute revision for 'SLCA GitHub'] Upper limit revision: 6bc184fa76bf2d445c21a27fefa66947b283d212
+[22:05:47]i:	 [Compute revision for 'SLCA GitHub'] MaxModId = 10
+[22:05:47] :	 [Compute revision for 'SLCA GitHub'] Computed revision: 6bc184fa76bf2d445c21a27fefa66947b283d212
+[22:05:48] : Starting the build on the agent "test-agent"
+[22:05:53]i: Agent time zone: Europe/London
+[22:05:53]i: Agent is running under JRE: 21.0.13.1+2-LTS
+[22:05:53]W: Free disk space requirement (13s)
+[22:06:00] :	 [Free disk space requirement] Removing files to meet 3 GB of free disk space required for directory /opt/buildagent/system (only 1.21 GB is free now).
+[22:06:00] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:01] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:01] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:01] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:02] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:02] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:02] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:03] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:03] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:03] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:03] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:03] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:03] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:03] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:05] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:06] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:07]W:	 [Free disk space requirement] Free disk space requirement of 3 GB could not be met for directory /opt/buildagent/system (only 1.21 GB is free)
+[22:06:07] : Updating tools for build
+[22:06:07] :	 [Updating tools for build] Tools are not required for the build
+[22:06:07] : Clearing temporary directory: /opt/buildagent/temp/buildTmp
+[22:06:08]i: Preparing performance monitoring data directory: /opt/buildagent/system/perfmon
+[22:06:08]i: Performance monitor is using command line: [perl, /opt/buildagent/system/perfmon/scripts/vmstatlinux.pl, /opt/buildagent/system/perfmon/temp/101/perfmon.csv, 1000]
+[22:06:08]i: Starting performance monitoring process
+[22:06:08]i: Performance monitoring process started
+[22:06:09] : Publishing internal artifacts (1s)
+[22:06:09] :	 [Publishing internal artifacts] Publishing 1 file using [WebPublisher]
+[22:06:09] :	 [Publishing internal artifacts] Publishing 1 file using [ArtifactsCachePublisherImpl]
+[22:06:10]i:	 [Publishing internal artifacts] Will publish 1 artifact(s) to TeamCity node with id MAIN_SERVER
+[22:06:10] : Using vcs information from agent file: ff5bb6045ebec35e.xml
+[22:06:10] : Checkout directory: /opt/buildagent/work/ff5bb6045ebec35e
+[22:06:10]W: Updating sources: auto checkout (on agent) (6s)
+[22:06:10] :	 [Updating sources] Will use agent side checkout
+[22:06:10]W:	 [Updating sources] VCS Root: SLCA GitHub (6s)
+[22:06:10] :		 [VCS Root: SLCA GitHub] revision: 6bc184fa76bf2d445c21a27fefa66947b283d212
+[22:06:10] :		 [VCS Root: SLCA GitHub] Git version: 2.56.1.0
+[22:06:10]W:		 [VCS Root: SLCA GitHub] Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e) (6s)
+[22:06:10] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git rev-parse --is-shallow-repository
+[22:06:11] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git config core.sparseCheckout true
+[22:06:11] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git config http.sslCAInfo
+[22:06:11] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git show-ref
+[22:06:12] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper3731105910519696515.sh ls-remote origin
+[22:06:14] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git show-ref refs/remotes/origin/feature/lr5-student-editing
+[22:06:14]W:			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] show-ref command failed, empty result will be returned: /usr/bin/git show-ref refs/remotes/origin/feature/lr5-student-editing command failed.
+exit code: 1
+[22:06:14] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] 'git fetch' required: 'refs/remotes/origin/feature/lr5-student-editing' is not found in the local repository clone.
+[22:06:14] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing (1s)
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Enumerating objects: 101, done.        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:   0% (1/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:   1% (2/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:   2% (3/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:   3% (4/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:   4% (5/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:   5% (6/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:   6% (7/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:   7% (8/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:   8% (9/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:   9% (10/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  10% (11/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  11% (12/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  12% (13/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  13% (14/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  14% (15/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  15% (16/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  16% (17/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  17% (18/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  18% (19/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  19% (20/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  20% (21/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  21% (22/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  22% (23/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  23% (24/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  24% (25/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  25% (26/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  26% (27/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  27% (28/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  28% (29/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  29% (30/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  30% (31/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  31% (32/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  32% (33/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  33% (34/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  34% (35/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  35% (36/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  36% (37/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  37% (38/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  38% (39/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  39% (40/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  40% (41/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  41% (42/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  42% (43/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  43% (44/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  44% (45/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  45% (46/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  46% (47/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  47% (48/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  48% (49/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  49% (50/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  50% (51/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  51% (52/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  52% (53/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  53% (54/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  54% (55/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  55% (56/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  56% (57/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  57% (58/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  58% (59/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  59% (60/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  60% (61/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  61% (62/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  62% (63/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  63% (64/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  64% (65/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  65% (66/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  66% (67/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  67% (68/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  68% (69/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  69% (70/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  70% (71/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  71% (72/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  72% (73/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  73% (74/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  74% (75/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  75% (76/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  76% (77/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  77% (78/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  78% (79/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  79% (80/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  80% (81/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  81% (82/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  82% (83/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  83% (84/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  84% (85/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  85% (86/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  86% (87/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  87% (88/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  88% (89/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  89% (90/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  90% (91/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  91% (92/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  92% (93/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  93% (94/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  94% (95/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  95% (96/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  96% (97/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  97% (98/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  98% (99/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects:  99% (100/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects: 100% (101/101)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Counting objects: 100% (101/101), done.        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:   2% (1/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:   4% (2/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:   6% (3/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:   8% (4/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  10% (5/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  12% (6/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  14% (7/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  16% (8/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  18% (9/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  20% (10/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  22% (11/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  24% (12/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  26% (13/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  28% (14/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  30% (15/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  32% (16/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  34% (17/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  36% (18/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  38% (19/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  40% (20/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  42% (21/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  44% (22/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  46% (23/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  48% (24/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  50% (25/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  52% (26/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  54% (27/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  56% (28/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  58% (29/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  60% (30/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  62% (31/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  64% (32/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  66% (33/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  68% (34/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  70% (35/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  72% (36/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  74% (37/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  76% (38/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  78% (39/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  80% (40/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  82% (41/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  84% (42/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  86% (43/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  88% (44/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  90% (45/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  92% (46/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  94% (47/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  96% (48/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects:  98% (49/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects: 100% (50/50)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Compressing objects: 100% (50/50), done.        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] remote: Total 83 (delta 43), reused 69 (delta 30), pack-reused 0 (from 0)        
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] warning: fetch normally indicates which branches had a forced update,
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] but that check has been disabled; to re-enable, use '--show-forced-updates'
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] flag or run 'git config fetch.showForcedUpdates true'
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing] From https://github.com/PervuhinRoman/SLCA
+[22:06:15]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper16774767520056035045.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/feature/lr5-student-editing:refs/remotes/origin/feature/lr5-student-editing]  * [new branch]      feature/lr5-student-editing -> origin/feature/lr5-student-editing
+[22:06:15] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git log -n1 --pretty=format:%H%x20%s 6bc184fa76bf2d445c21a27fefa66947b283d212 --
+[22:06:16] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git branch
+[22:06:16] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git branch --create-reflog --track feature/lr5-student-editing refs/remotes/origin/feature/lr5-student-editing
+[22:06:16] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git update-ref refs/heads/feature/lr5-student-editing 6bc184fa76bf2d445c21a27fefa66947b283d212
+[22:06:16] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper204807567208404458.sh checkout -q -f feature/lr5-student-editing
+[22:06:17] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] Cleaning SLCA GitHub in /opt/buildagent/work/ff5bb6045ebec35e the file set ALL_UNTRACKED
+[22:06:17] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git clean -f -d -x
+[22:06:17]W: Free disk space requirement (7s)
+[22:06:21] :	 [Free disk space requirement] Removing files to meet 3 GB of free disk space required for directory /opt/buildagent/system (only 1.21 GB is free now).
+[22:06:21] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:22] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:22] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:22] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:22] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:23] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:23] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:23] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:23] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:23] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:23] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:23] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:23] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:23] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:24] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:24] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:24] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:24] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.21 GB, required 3 GB. Will continue cleaning.
+[22:06:25]W:	 [Free disk space requirement] Free disk space requirement of 3 GB could not be met for directory /opt/buildagent/system (only 1.21 GB is free)
+[22:06:25] : Build preparation done
+[22:06:25]W: Step 1/3: Build image (Command Line) (40s)
+[22:06:25]i:	 [Step 1/3] Content of /opt/buildagent/temp/agentTmp/custom_script6717251033743635583 file: 
+set -e
+IMAGE="ahdyshba/studentledger"
+BRANCH="feature/lr5-student-editing"
+SAFE_BRANCH=$(echo "$BRANCH" | tr '/' '-')
+docker build --pull -t "$IMAGE:5" .
+docker tag "$IMAGE:5" "$IMAGE:$SAFE_BRANCH"
+docker image ls "$IMAGE"
+
+[22:06:25] :	 [Step 1/3] Starting: /opt/buildagent/temp/agentTmp/custom_script6717251033743635583 
+[22:06:25] :	 [Step 1/3] in directory: /opt/buildagent/work/ff5bb6045ebec35e
+[22:06:28]W:	 [Step 1/3] #0 building with "default" instance using docker driver
+[22:06:28]W:	 [Step 1/3] 
+[22:06:28]W:	 [Step 1/3] #1 [internal] load build definition from Dockerfile
+[22:06:28]W:	 [Step 1/3] #1 transferring dockerfile:
+[22:06:28]W:	 [Step 1/3] #1 transferring dockerfile: 856B 0.0s done
+[22:06:28]W:	 [Step 1/3] #1 DONE 0.3s
+[22:06:28]W:	 [Step 1/3] 
+[22:06:28]W:	 [Step 1/3] #2 [internal] load metadata for docker.io/library/python:3.12-slim
+[22:06:31]W:	 [Step 1/3] #2 DONE 2.3s
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #3 [internal] load .dockerignore
+[22:06:31]W:	 [Step 1/3] #3 transferring context:
+[22:06:31]W:	 [Step 1/3] #3 transferring context: 199B 0.0s done
+[22:06:31]W:	 [Step 1/3] #3 DONE 0.2s
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #4 [internal] load build context
+[22:06:31]W:	 [Step 1/3] #4 DONE 0.0s
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #5 [ 1/10] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+[22:06:31]W:	 [Step 1/3] #5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+[22:06:31]W:	 [Step 1/3] #5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.2s done
+[22:06:31]W:	 [Step 1/3] #5 DONE 0.2s
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #5 [ 1/10] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+[22:06:31]W:	 [Step 1/3] #5 DONE 0.2s
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #4 [internal] load build context
+[22:06:31]W:	 [Step 1/3] #4 transferring context: 57.84kB 0.0s done
+[22:06:31]W:	 [Step 1/3] #4 DONE 0.2s
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #6 [ 5/10] RUN pip install --no-cache-dir -r requirements.txt
+[22:06:31]W:	 [Step 1/3] #6 CACHED
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #7 [ 6/10] COPY alembic.ini ./
+[22:06:31]W:	 [Step 1/3] #7 CACHED
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #8 [ 2/10] WORKDIR /app
+[22:06:31]W:	 [Step 1/3] #8 CACHED
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #9 [ 3/10] RUN groupadd --system app     && useradd --system --gid app --home-dir /app --no-create-home app
+[22:06:31]W:	 [Step 1/3] #9 CACHED
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #10 [ 4/10] COPY requirements.txt ./
+[22:06:31]W:	 [Step 1/3] #10 CACHED
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #11 [ 7/10] COPY migrations ./migrations
+[22:06:31]W:	 [Step 1/3] #11 CACHED
+[22:06:31]W:	 [Step 1/3] 
+[22:06:31]W:	 [Step 1/3] #12 [ 8/10] COPY app ./app
+[22:06:32]W:	 [Step 1/3] #12 DONE 0.5s
+[22:06:32]W:	 [Step 1/3] 
+[22:06:32]W:	 [Step 1/3] #13 [ 9/10] COPY docker/entrypoint.sh /entrypoint.sh
+[22:06:57]W:	 [Step 1/3] #13 DONE 25.4s
+[22:06:58]W:	 [Step 1/3] 
+[22:06:58]W:	 [Step 1/3] #14 [10/10] RUN chmod 0755 /entrypoint.sh && chown -R app:app /app
+[22:07:00]W:	 [Step 1/3] #14 DONE 2.6s
+[22:07:00]W:	 [Step 1/3] 
+[22:07:00]W:	 [Step 1/3] #15 exporting to image
+[22:07:00]W:	 [Step 1/3] #15 exporting layers
+[22:07:02]W:	 [Step 1/3] #15 exporting layers 1.4s done
+[22:07:02]W:	 [Step 1/3] #15 exporting manifest sha256:381da18edda5081312fe6fa54f07328b418abd2b6b1483a13dbb7d2b2d788212 0.1s done
+[22:07:02]W:	 [Step 1/3] #15 exporting config sha256:443e5f50604cf9e49f7303791713239b18ff4342a348686e3534d06e59136ad6 0.1s done
+[22:07:02]W:	 [Step 1/3] #15 exporting attestation manifest sha256:9c53356e6cfd5daf98eb9c9feb9fdda5376c1bff412bc77f32148f48ad826690
+[22:07:02]W:	 [Step 1/3] #15 exporting attestation manifest sha256:9c53356e6cfd5daf98eb9c9feb9fdda5376c1bff412bc77f32148f48ad826690 0.1s done
+[22:07:02]W:	 [Step 1/3] #15 exporting manifest list sha256:279695dba10d25c404af21de69a83fbb7d84369edaa17a3d9a31def96fe12f16
+[22:07:02]W:	 [Step 1/3] #15 exporting manifest list sha256:279695dba10d25c404af21de69a83fbb7d84369edaa17a3d9a31def96fe12f16 0.1s done
+[22:07:02]W:	 [Step 1/3] #15 naming to docker.io/ahdyshba/studentledger:5
+[22:07:02]W:	 [Step 1/3] #15 naming to docker.io/ahdyshba/studentledger:5 0.0s done
+[22:07:02]W:	 [Step 1/3] #15 unpacking to docker.io/ahdyshba/studentledger:5
+[22:07:03]W:	 [Step 1/3] #15 unpacking to docker.io/ahdyshba/studentledger:5 0.6s done
+[22:07:03]W:	 [Step 1/3] #15 DONE 2.9s
+[22:07:05] :	 [Step 1/3] IMAGE                                                ID             DISK USAGE   CONTENT SIZE   EXTRA
+[22:07:05] :	 [Step 1/3] ahdyshba/studentledger:1                             f66fd7398775        309MB         71.4MB        
+[22:07:05] :	 [Step 1/3] ahdyshba/studentledger:2                             ea27344e1828        309MB         71.4MB        
+[22:07:05] :	 [Step 1/3] ahdyshba/studentledger:3                             5aeaf342d86c        309MB         71.4MB        
+[22:07:05] :	 [Step 1/3] ahdyshba/studentledger:4                             6610f43c7e6e        309MB         71.4MB        
+[22:07:05] :	 [Step 1/3] ahdyshba/studentledger:5                             279695dba10d        309MB         71.4MB        
+[22:07:05] :	 [Step 1/3] ahdyshba/studentledger:dev                           6610f43c7e6e        309MB         71.4MB        
+[22:07:05] :	 [Step 1/3] ahdyshba/studentledger:feature-lr4-teamcity-ci       f66fd7398775        309MB         71.4MB        
+[22:07:05] :	 [Step 1/3] ahdyshba/studentledger:feature-lr5-student-editing   279695dba10d        309MB         71.4MB        
+[22:07:05] :	 [Step 1/3] ahdyshba/studentledger:prod                          5aeaf342d86c        309MB         71.4MB        
+[22:07:05] :	 [Step 1/3] Process exited with code 0
+[22:07:05] : Step 2/3: Push image (Command Line)
+[22:07:05]i:	 [Step 2/3] Content of /opt/buildagent/temp/agentTmp/custom_script11102774483940638375 file: 
+set -e
+BRANCH="feature/lr5-student-editing"
+if [ "$BRANCH" != "dev" ] && [ "$BRANCH" != "prod" ]; then
+  echo "Ветка $BRANCH: публикация в Docker Hub не требуется."
+  exit 0
+fi
+echo "*******" | docker login -u "ahdyshba" --password-stdin
+docker push "ahdyshba/studentledger:5"
+docker push "ahdyshba/studentledger:$BRANCH"
+docker logout
+
+[22:07:05] :	 [Step 2/3] Starting: /opt/buildagent/temp/agentTmp/custom_script11102774483940638375 
+[22:07:05] :	 [Step 2/3] in directory: /opt/buildagent/work/ff5bb6045ebec35e
+[22:07:06] :	 [Step 2/3] Ветка feature/lr5-student-editing: публикация в Docker Hub не требуется.
+[22:07:06] :	 [Step 2/3] Process exited with code 0
+[22:07:06] : Step 3/3: Deploy STAGE (Command Line)
+[22:07:06]i:	 [Step 3/3] Content of /opt/buildagent/temp/agentTmp/custom_script13730899784800026542 file: 
+set -e
+BRANCH="feature/lr5-student-editing"
+if [ "$BRANCH" != "dev" ]; then
+  echo "Ветка $BRANCH: деплой на STAGE не требуется."
+  exit 0
+fi
+KEY=/root/.ssh/lr5_deploy
+HOST=192.168.56.12
+USER=student
+DIR=/home/student/studentledger-stage
+IMAGE=ahdyshba/studentledger:dev
+SSH_OPTS="-i $KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+ssh $SSH_OPTS "$USER@$HOST" "mkdir -p $DIR"
+scp $SSH_OPTS /opt/lr5/docker-compose.stage.yml "$USER@$HOST:$DIR/docker-compose.stage.yml"
+ssh $SSH_OPTS "$USER@$HOST" "cd $DIR && export IMAGE=$IMAGE && docker compose -f docker-compose.stage.yml pull app && docker compose -f docker-compose.stage.yml up -d --remove-orphans"
+for attempt in 1 2 3 4 5 6 7 8 9 10; do
+  if ssh $SSH_OPTS "$USER@$HOST" "curl -fsS http://127.0.0.1:8000/health >/dev/null"; then
+    echo "STAGE health: OK"
+    exit 0
+  fi
+  sleep 3
+done
+echo "STAGE health check failed" >&2
+exit 1
+
+[22:07:06] :	 [Step 3/3] Starting: /opt/buildagent/temp/agentTmp/custom_script13730899784800026542 
+[22:07:06] :	 [Step 3/3] in directory: /opt/buildagent/work/ff5bb6045ebec35e
+[22:07:06] :	 [Step 3/3] Ветка feature/lr5-student-editing: деплой на STAGE не требуется.
+[22:07:06] :	 [Step 3/3] Process exited with code 0
+[22:07:06]i: Stopping performance monitoring process
+[22:07:07]i: Performance monitoring process stopped
+[22:07:07]i: Publishing performance monitoring build stages data
+[22:07:07] : Publishing artifacts
+[22:07:07] :	 [Publishing artifacts] Collecting files to publish: [/opt/buildagent/system/perfmon/temp/101/perfmon.csv=>.teamcity/perfmon/, /opt/buildagent/temp/agentTmp/build_stages.txt=>.teamcity/perfmon/]
+[22:07:07] : Publishing internal artifacts
+[22:07:07] :	 [Publishing artifacts] Publishing 2 files using [WebPublisher]: /opt/buildagent/system/perfmon/temp/101/perfmon.csv, /opt/buildagent/temp/agentTmp/build_stages.txt => .teamcity/perfmon
+[22:07:07] :	 [Publishing artifacts] Publishing 2 files using [ArtifactsCachePublisherImpl]: /opt/buildagent/system/perfmon/temp/101/perfmon.csv, /opt/buildagent/temp/agentTmp/build_stages.txt => .teamcity/perfmon
+[22:07:08]i:	 [Publishing artifacts] Will publish 2 artifact(s) to TeamCity node with id MAIN_SERVER
+[22:07:07] :	 [Publishing internal artifacts] Publishing 1 file using [WebPublisher]
+[22:07:07] :	 [Publishing internal artifacts] Publishing 1 file using [ArtifactsCachePublisherImpl]
+[22:07:08]i:	 [Publishing internal artifacts] Will publish 1 artifact(s) to TeamCity node with id MAIN_SERVER
+[22:07:08] : Publishing internal artifacts
+[22:07:09] : Build finished

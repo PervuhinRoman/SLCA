@@ -1,0 +1,28 @@
+NAME                      IMAGE                        COMMAND                  SERVICE   CREATED         STATUS                    PORTS
+studentledger-stage-app   ahdyshba/studentledger:dev   "/entrypoint.sh"         app       7 minutes ago   Up 7 minutes (healthy)    0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+studentledger-stage-db    postgres:16-alpine           "docker-entrypoint.s…"   db        7 days ago      Up 36 minutes (healthy)   5432/tcp
+--- health ---
+HTTP/1.1 200 OK
+date: Thu, 03 Dec 2026 22:25:26 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+cache-control: no-store
+
+{"status":"ok"}
+--- students ---
+ last_name | first_name | admission_year | education_form | group_name 
+-----------+------------+----------------+----------------+------------
+ Иванов    | Иван       |           2025 | очно-заочная   | 241-9999
+(1 row)
+
+--- audit ---
+   operation    | result  |          occurred_at          
+----------------+---------+-------------------------------
+ student.create | success | 2026-12-03 22:19:53.526634+00
+ student.update | success | 2026-12-03 22:19:55.59081+00
+(2 rows)
+
