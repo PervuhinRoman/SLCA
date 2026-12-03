@@ -6,7 +6,7 @@
 | LR2 | Виртуализация | DONE | Три ВМ (TEST/STAGE/PROD) на VirtualBox 7.2.20: Ubuntu 24.04.5, XFCE+LightDM, 192.168.56.11–13, шесть ping без потерь, clone и служба приложения с HTTP 200; отчёт `docs/reports/ЛР2, Первухин Роман, 241-3211.docx` создан и проверен 17.10.2026 |
 | LR3 | Контейнеризация | DONE | Dockerfile и Compose (app + PostgreSQL 16 + том), вход/студенты, три ВМ с Docker; сохранность проверена после `down/up` и перезагрузки ВМ; отчёт `docs/reports/ЛР3, Гурьев Сергей, 241-3211.docx` создан и проверен 26.11.2026 |
 | LR4 | Непрерывная интеграция | DONE | TeamCity 2026.2.2 на TEST, агент `test-agent`; сборки feature/dev/prod успешны; теги `dev`, `prod`, `2`, `3` в Docker Hub; отчёт `docs/reports/ЛР4, Гурьев Сергей, 241-3211.docx` создан и проверен 26.11.2026 |
-| LR5 | Непрерывная доставка | TODO | Feature/dev workflow + deploy STAGE |
+| LR5 | Непрерывная доставка | IN_PROGRESS | Редактирование студента и Compose для STAGE подготовлены в рабочей ветке. Ожидаются настройка доставки, feature-сборка, PR с одобрением, проверка на STAGE и отчёт. |
 | LR6 | Статический анализ | TODO | Quality/security/secret gates |
 | LR7 | Автоматизированное тестирование | TODO | Unit/integration tests, >=40% функционала |
 | LR8 | Миграции БД | TODO | Schema-as-code, migrations, backup, PROD pipeline |

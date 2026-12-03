@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | FR-01 | Просмотр списка студентов | `app/students.py`: администратор/преподаватель видят всех, студент — только себя | `test_students.py` (роли, своя запись) |
 | FR-02 | Добавление студента | `app/students.py`: форма, валидация, User+Student+AuditLog в одной транзакции | `test_students.py` (успех, неполные поля, дубль логина) |
-| FR-03 | Изменение студента | TBD | TBD |
+| FR-03 | Изменение студента | Рабочая ветка ЛР5, `app/students.py`. Администратор меняет сведения через форму. Устаревшая форма получает HTTP 409 и актуальные данные. | `test_students.py` (сохранение, валидация, права, конфликт и повторное сохранение). Ожидается проверка на STAGE. |
 | FR-04 | Подсчёт студентов по форме обучения | TBD | TBD |
 | FR-05 | Просмотр учебного плана | TBD | TBD |
 | FR-06 | Добавление/изменение учебного плана | TBD | TBD |
@@ -47,7 +47,7 @@
 | SEC-07 | JWT access/refresh | `app/security.py`: HS256, TTL, refresh в БД | `test_students.py` |
 | SEC-08 | Hash passwords | bcrypt через passlib | `test_students.py`: хеш не равен паролю |
 | SEC-09 | RBAC enforcement | `require_roles` для маршрутов студентов | `test_students.py` (403) |
-| SEC-10 | Audit log | `student.create` в одной транзакции | `test_students.py`, `11-audit.txt` |
+| SEC-10 | Audit log | `student.create` и `student.update` сохраняются в одной транзакции с изменением данных | `test_students.py` проверяет запись об изменении и отсутствие записи при конфликте. Evidence создания в `11-audit.txt`. |
 
 ## Data requirements
 
