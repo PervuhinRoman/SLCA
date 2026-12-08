@@ -6,7 +6,7 @@ from pydantic import ValidationError
 from sqlalchemy.exc import OperationalError
 from starlette.routing import Route
 
-from app.config import Settings, ConfigurationError, get_settings
+from app.config import ConfigurationError, Settings, get_settings
 from app.main import app
 
 

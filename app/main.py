@@ -11,7 +11,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app.auth import router as auth_router
 from app.config import get_settings
 from app.db.session import get_engine
-from app.logging import configure_logging, logger, log_failure
+from app.logging import configure_logging, log_failure, logger
 from app.security import Forbidden, NotAuthenticated
 from app.students import router as students_router
 from app.templating import BASE_DIR, templates

@@ -1,0 +1,285 @@
+Build 'StudentLedger / Build and push image' #9, branch 'demo/lr6-ruff-blocker'
+Triggered 2026-12-08 17:38:50 by 'admin'
+Started 2026-12-08 17:38:51 on agent 'test-agent'
+Finished 2026-12-08 17:41:08 with status FAILURE 'Exit code 1 (Step: Ruff (quality) (Command Line)) (new)'
+VCS revisions: 'SLCA_GitHub' (Git, instance id 2): 'ee27ed5fb24f9e52654064beb29a35f5cdfdcdde' (branch: 'refs/heads/demo/lr6-ruff-blocker')
+TeamCity URL http://localhost:8111/buildConfiguration/StudentLedger_Build/203 
+TeamCity server version is 2026.2.2 (build 239308), server timezone: UTC
+
+[17:38:50]E: bt2 (2m:17s)
+[17:38:50]i: TeamCity server version is 2026.2.2 (build 239308)
+[17:38:50] : Finalize build settings
+[17:38:50] : The build is removed from the queue to be prepared for the start
+[17:38:50] : Collecting changes in 1 VCS root
+[17:38:50] :	 [Collecting changes in 1 VCS root] VCS Root details
+[17:38:50] :		 [VCS Root details] "SLCA GitHub" {instance id=2, parent internal id=2, parent id=SLCA_GitHub, description: "https://github.com/PervuhinRoman/SLCA.git#refs/heads/dev"}
+[17:38:50]i:	 [Collecting changes in 1 VCS root] Loading current repository state for VCS root 'SLCA GitHub'
+[17:38:50]i:		 [Loading current repository state for VCS root 'SLCA GitHub'] VCS root 'SLCA GitHub': git -c credential.helper= -c credential.helper=/opt/teamcity/temp/credHelper8967150318909550221.sh ls-remote origin
+[17:38:51]i:	 [Collecting changes in 1 VCS root] Detecting changes in VCS root 'SLCA GitHub' (used in 'Build and push image')
+[17:38:51]i:	 [Collecting changes in 1 VCS root] Will collect changes for 'SLCA GitHub' starting from revision d0867bd69f7b4199ac7276d50d7c8e18e33bb436
+[17:38:51] : Compute revision for 'SLCA GitHub'
+[17:38:51] :	 [Compute revision for 'SLCA GitHub'] Upper limit revision: ee27ed5fb24f9e52654064beb29a35f5cdfdcdde
+[17:38:51]i:	 [Compute revision for 'SLCA GitHub'] MaxModId = 15
+[17:38:51] :	 [Compute revision for 'SLCA GitHub'] Computed revision: ee27ed5fb24f9e52654064beb29a35f5cdfdcdde
+[17:38:51] : Starting the build on the agent "test-agent"
+[17:38:52]i: Agent time zone: Europe/London
+[17:38:52]i: Agent is running under JRE: 21.0.13.1+2-LTS
+[17:38:52]W: Free disk space requirement (7s)
+[17:38:55] :	 [Free disk space requirement] Removing files to meet 3 GB of free disk space required for directory /opt/buildagent/system (only 1.14 GB is free now).
+[17:38:55] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:56] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:56] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:56] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:56] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:56] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:56] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:56] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:56] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:56] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:57] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:57] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:57] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:57] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:57] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:57] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:57] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:38:57] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.14 GB, required 3 GB. Will continue cleaning.
+[17:39:00]W:	 [Free disk space requirement] Free disk space requirement of 3 GB could not be met for directory /opt/buildagent/system (only 1.27 GB is free)
+[17:39:00] : Updating tools for build
+[17:39:00] :	 [Updating tools for build] Tools are not required for the build
+[17:39:00] : Clearing temporary directory: /opt/buildagent/temp/buildTmp
+[17:39:00]i: Preparing performance monitoring data directory: /opt/buildagent/system/perfmon
+[17:39:00]i: Performance monitor is using command line: [perl, /opt/buildagent/system/perfmon/scripts/vmstatlinux.pl, /opt/buildagent/system/perfmon/temp/203/perfmon.csv, 1000]
+[17:39:00]i: Starting performance monitoring process
+[17:39:00]i: Performance monitoring process started
+[17:39:00] : Publishing internal artifacts
+[17:39:00] :	 [Publishing internal artifacts] Publishing 1 file using [WebPublisher]
+[17:39:00] :	 [Publishing internal artifacts] Publishing 1 file using [ArtifactsCachePublisherImpl]
+[17:39:00]i:	 [Publishing internal artifacts] Will publish 1 artifact(s) to TeamCity node with id MAIN_SERVER
+[17:39:00] : Using vcs information from agent file: ff5bb6045ebec35e.xml
+[17:39:00] : Checkout directory: /opt/buildagent/work/ff5bb6045ebec35e
+[17:39:00]W: Updating sources: auto checkout (on agent) (2s)
+[17:39:00] :	 [Updating sources] Will use agent side checkout
+[17:39:00]W:	 [Updating sources] VCS Root: SLCA GitHub (2s)
+[17:39:00] :		 [VCS Root: SLCA GitHub] revision: ee27ed5fb24f9e52654064beb29a35f5cdfdcdde
+[17:39:00] :		 [VCS Root: SLCA GitHub] Git version: 2.56.1.0
+[17:39:00]W:		 [VCS Root: SLCA GitHub] Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e) (2s)
+[17:39:00] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git rev-parse --is-shallow-repository
+[17:39:00] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git config core.sparseCheckout true
+[17:39:00] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git config http.sslCAInfo
+[17:39:00] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git show-ref
+[17:39:00] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper5611646814262174218.sh ls-remote origin
+[17:39:01] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git show-ref refs/remotes/origin/demo/lr6-ruff-blocker
+[17:39:01]W:			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] show-ref command failed, empty result will be returned: /usr/bin/git show-ref refs/remotes/origin/demo/lr6-ruff-blocker command failed.
+exit code: 1
+[17:39:01] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] 'git fetch' required: 'refs/remotes/origin/demo/lr6-ruff-blocker' is not found in the local repository clone.
+[17:39:01] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker (1s)
+[17:39:02]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] remote: Enumerating objects: 6, done.        
+[17:39:02]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] remote: Counting objects:  16% (1/6)        
+[17:39:02]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] remote: Counting objects:  33% (2/6)        
+[17:39:02]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] remote: Counting objects:  50% (3/6)        
+[17:39:02]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] remote: Counting objects:  66% (4/6)        
+[17:39:02]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] remote: Counting objects:  83% (5/6)        
+[17:39:02]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] remote: Counting objects: 100% (6/6)        
+[17:39:02]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] remote: Counting objects: 100% (6/6), done.        
+[17:39:02]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] remote: Compressing objects: 100% (1/1)        
+[17:39:02]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] remote: Compressing objects: 100% (1/1), done.        
+[17:39:02]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] remote: Total 4 (delta 2), reused 4 (delta 2), pack-reused 0 (from 0)        
+[17:39:03]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] warning: fetch normally indicates which branches had a forced update,
+[17:39:03]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] but that check has been disabled; to re-enable, use '--show-forced-updates'
+[17:39:03]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] flag or run 'git config fetch.showForcedUpdates true'
+[17:39:03]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker] From https://github.com/PervuhinRoman/SLCA
+[17:39:03]i:				 [/usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper12574410281919173792.sh fetch --progress --no-show-forced-updates --recurse-submodules=no -- origin +refs/heads/demo/lr6-ruff-blocker:refs/remotes/origin/demo/lr6-ruff-blocker]  * [new branch]      demo/lr6-ruff-blocker -> origin/demo/lr6-ruff-blocker
+[17:39:03] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git log -n1 --pretty=format:%H%x20%s ee27ed5fb24f9e52654064beb29a35f5cdfdcdde --
+[17:39:03] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git branch
+[17:39:03] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git branch --create-reflog --track demo/lr6-ruff-blocker refs/remotes/origin/demo/lr6-ruff-blocker
+[17:39:03] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git update-ref refs/heads/demo/lr6-ruff-blocker ee27ed5fb24f9e52654064beb29a35f5cdfdcdde
+[17:39:03] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git -c credential.helper= -c credential.helper=/opt/buildagent/temp/buildTmp/credHelper3734882623557468048.sh checkout -q -f demo/lr6-ruff-blocker
+[17:39:03] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] Cleaning SLCA GitHub in /opt/buildagent/work/ff5bb6045ebec35e the file set ALL_UNTRACKED
+[17:39:03] :			 [Update checkout directory (/opt/buildagent/work/ff5bb6045ebec35e)] /usr/bin/git clean -f -d -x
+[17:39:03]W: Free disk space requirement (1m:40s)
+[17:40:41] :	 [Free disk space requirement] Removing files to meet 3 GB of free disk space required for directory /opt/buildagent/system (only 1.27 GB is free now).
+[17:40:41] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:41] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:41] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:41] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:42] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:42] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:42] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:42] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:42] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:42] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:42] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:42] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:43] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:43] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:43] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:43] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:43] :	 [Free disk space requirement] Free disk space under directory /opt/buildagent/system is 1.27 GB, required 3 GB. Will continue cleaning.
+[17:40:43]W:	 [Free disk space requirement] Free disk space requirement of 3 GB could not be met for directory /opt/buildagent/system (only 1.27 GB is free)
+[17:40:43] : Build preparation done
+[17:40:44]E: Step 1/6: Ruff (quality) (Command Line) (18s)
+[17:40:44]i:	 [Step 1/6] Content of /opt/buildagent/temp/agentTmp/custom_script12620242175913683344 file: 
+docker build --progress=plain -f ci/analysis/Dockerfile --target ruff .
+
+[17:40:44] :	 [Step 1/6] Starting: /opt/buildagent/temp/agentTmp/custom_script12620242175913683344 
+[17:40:44] :	 [Step 1/6] in directory: /opt/buildagent/work/ff5bb6045ebec35e
+[17:40:45]W:	 [Step 1/6] #0 building with "default" instance using docker driver
+[17:40:45]W:	 [Step 1/6] 
+[17:40:45]W:	 [Step 1/6] #1 [internal] load build definition from Dockerfile
+[17:40:45]W:	 [Step 1/6] #1 transferring dockerfile: 663B 0.0s done
+[17:40:45]W:	 [Step 1/6] #1 DONE 0.2s
+[17:40:45]W:	 [Step 1/6] 
+[17:40:45]W:	 [Step 1/6] #2 [internal] load metadata for docker.io/library/python:3.12-slim
+[17:40:46]W:	 [Step 1/6] #2 DONE 1.2s
+[17:40:46]W:	 [Step 1/6] 
+[17:40:46]W:	 [Step 1/6] #3 [internal] load .dockerignore
+[17:40:46]W:	 [Step 1/6] #3 transferring context:
+[17:40:46]W:	 [Step 1/6] #3 transferring context: 191B 0.0s done
+[17:40:46]W:	 [Step 1/6] #3 DONE 0.2s
+[17:40:46]W:	 [Step 1/6] 
+[17:40:46]W:	 [Step 1/6] #4 [internal] load build context
+[17:40:46]W:	 [Step 1/6] #4 DONE 0.0s
+[17:40:46]W:	 [Step 1/6] 
+[17:40:46]W:	 [Step 1/6] #5 [tools 1/8] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+[17:40:46]W:	 [Step 1/6] #5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+[17:40:46]W:	 [Step 1/6] #5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.2s done
+[17:40:46]W:	 [Step 1/6] #5 DONE 0.2s
+[17:40:46]W:	 [Step 1/6] 
+[17:40:46]W:	 [Step 1/6] #5 [tools 1/8] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+[17:40:46]W:	 [Step 1/6] #5 CACHED
+[17:40:47]W:	 [Step 1/6] 
+[17:40:47]W:	 [Step 1/6] #4 [internal] load build context
+[17:40:47]W:	 [Step 1/6] #4 transferring context: 80.58kB 0.1s done
+[17:40:47]W:	 [Step 1/6] #4 DONE 0.4s
+[17:40:47]W:	 [Step 1/6] 
+[17:40:47]W:	 [Step 1/6] #6 [tools 2/8] WORKDIR /src
+[17:40:47]W:	 [Step 1/6] #6 DONE 0.4s
+[17:40:47]W:	 [Step 1/6] 
+[17:40:47]W:	 [Step 1/6] #7 [tools 3/8] RUN pip install --no-cache-dir     ruff==0.17.6 bandit==1.9.4 detect-secrets==1.5.0
+[17:40:51]W:	 [Step 1/6] #7 4.321 Collecting ruff==0.17.6
+[17:40:51]W:	 [Step 1/6] #7 4.558   Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+[17:40:51]W:	 [Step 1/6] #7 4.647 Collecting bandit==1.9.4
+[17:40:51]W:	 [Step 1/6] #7 4.687   Downloading bandit-1.9.4-py3-none-any.whl.metadata (7.1 kB)
+[17:40:52]W:	 [Step 1/6] #7 4.741 Collecting detect-secrets==1.5.0
+[17:40:52]W:	 [Step 1/6] #7 4.769   Downloading detect_secrets-1.5.0-py3-none-any.whl.metadata (23 kB)
+[17:40:52]W:	 [Step 1/6] #7 4.861 Collecting PyYAML>=5.3.1 (from bandit==1.9.4)
+[17:40:52]W:	 [Step 1/6] #7 4.891   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+[17:40:52]W:	 [Step 1/6] #7 4.965 Collecting stevedore>=1.20.0 (from bandit==1.9.4)
+[17:40:52]W:	 [Step 1/6] #7 4.995   Downloading stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+[17:40:52]W:	 [Step 1/6] #7 5.085 Collecting rich (from bandit==1.9.4)
+[17:40:52]W:	 [Step 1/6] #7 5.126   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+[17:40:52]W:	 [Step 1/6] #7 5.209 Collecting requests (from detect-secrets==1.5.0)
+[17:40:52]W:	 [Step 1/6] #7 5.233   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+[17:40:52]W:	 [Step 1/6] #7 5.518 Collecting charset_normalizer<4,>=2 (from requests->detect-secrets==1.5.0)
+[17:40:52]W:	 [Step 1/6] #7 5.540   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+[17:40:52]W:	 [Step 1/6] #7 5.613 Collecting idna<4,>=2.5 (from requests->detect-secrets==1.5.0)
+[17:40:52]W:	 [Step 1/6] #7 5.644   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+[17:40:53]W:	 [Step 1/6] #7 5.726 Collecting urllib3<3,>=1.26 (from requests->detect-secrets==1.5.0)
+[17:40:53]W:	 [Step 1/6] #7 5.765   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+[17:40:53]W:	 [Step 1/6] #7 5.828 Collecting certifi>=2023.5.7 (from requests->detect-secrets==1.5.0)
+[17:40:53]W:	 [Step 1/6] #7 5.857   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+[17:40:53]W:	 [Step 1/6] #7 5.898 Collecting markdown-it-py>=2.2.0 (from rich->bandit==1.9.4)
+[17:40:53]W:	 [Step 1/6] #7 5.929   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+[17:40:53]W:	 [Step 1/6] #7 6.000 Collecting pygments<3.0.0,>=2.13.0 (from rich->bandit==1.9.4)
+[17:40:53]W:	 [Step 1/6] #7 6.024   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+[17:40:53]W:	 [Step 1/6] #7 6.059 Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->bandit==1.9.4)
+[17:40:53]W:	 [Step 1/6] #7 6.091   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+[17:40:53]W:	 [Step 1/6] #7 6.138 Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.6 MB)
+[17:40:54]W:	 [Step 1/6] #7 7.470    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.6/10.6 MB 8.1 MB/s eta 0:00:00
+[17:40:54]W:	 [Step 1/6] #7 7.513 Downloading bandit-1.9.4-py3-none-any.whl (134 kB)
+[17:40:54]W:	 [Step 1/6] #7 7.555 Downloading detect_secrets-1.5.0-py3-none-any.whl (120 kB)
+[17:40:54]W:	 [Step 1/6] #7 7.592 Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+[17:40:54]W:	 [Step 1/6] #7 7.672    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 12.6 MB/s eta 0:00:00
+[17:40:54]W:	 [Step 1/6] #7 7.704 Downloading stevedore-5.10.0-py3-none-any.whl (56 kB)
+[17:40:55]W:	 [Step 1/6] #7 7.743 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+[17:40:55]W:	 [Step 1/6] #7 7.782 Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+[17:40:55]W:	 [Step 1/6] #7 7.841 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+[17:40:55]W:	 [Step 1/6] #7 7.880 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+[17:40:55]W:	 [Step 1/6] #7 7.924 Downloading idna-3.21-py3-none-any.whl (69 kB)
+[17:40:55]W:	 [Step 1/6] #7 7.962 Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+[17:40:55]W:	 [Step 1/6] #7 8.011 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+[17:40:55]W:	 [Step 1/6] #7 8.165    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 8.7 MB/s eta 0:00:00
+[17:40:55]W:	 [Step 1/6] #7 8.201 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+[17:40:55]W:	 [Step 1/6] #7 8.250 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+[17:40:55]W:	 [Step 1/6] #7 8.342 Installing collected packages: urllib3, stevedore, ruff, PyYAML, pygments, mdurl, idna, charset_normalizer, certifi, requests, markdown-it-py, rich, detect-secrets, bandit
+[17:40:58]W:	 [Step 1/6] #7 11.02 Successfully installed PyYAML-6.0.4 bandit-1.9.4 certifi-2026.11.20 charset_normalizer-3.5.3 detect-secrets-1.5.0 idna-3.21 markdown-it-py-4.3.0 mdurl-0.1.2 pygments-2.21.0 requests-2.34.2 rich-15.0.0 ruff-0.17.6 stevedore-5.10.0 urllib3-2.8.0
+[17:40:58]W:	 [Step 1/6] #7 11.02 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[17:40:58]W:	 [Step 1/6] #7 11.24 
+[17:40:58]W:	 [Step 1/6] #7 11.24 [notice] A new release of pip is available: 25.0.1 -> 26.3
+[17:40:58]W:	 [Step 1/6] #7 11.24 [notice] To update, run: pip install --upgrade pip
+[17:40:59]W:	 [Step 1/6] #7 DONE 11.8s
+[17:40:59]W:	 [Step 1/6] 
+[17:40:59]W:	 [Step 1/6] #8 [tools 4/8] COPY pyproject.toml ./
+[17:40:59]W:	 [Step 1/6] #8 DONE 0.4s
+[17:40:59]W:	 [Step 1/6] 
+[17:40:59]W:	 [Step 1/6] #9 [tools 5/8] COPY app ./app
+[17:40:59]W:	 [Step 1/6] #9 DONE 0.3s
+[17:40:59]W:	 [Step 1/6] 
+[17:40:59]W:	 [Step 1/6] #10 [tools 6/8] COPY ci ./ci
+[17:41:00]W:	 [Step 1/6] #10 DONE 0.3s
+[17:41:00]W:	 [Step 1/6] 
+[17:41:00]W:	 [Step 1/6] #11 [tools 7/8] COPY scripts ./scripts
+[17:41:00]W:	 [Step 1/6] #11 DONE 0.3s
+[17:41:00]W:	 [Step 1/6] 
+[17:41:00]W:	 [Step 1/6] #12 [tools 8/8] COPY deploy ./deploy
+[17:41:00]W:	 [Step 1/6] #12 DONE 0.3s
+[17:41:00]W:	 [Step 1/6] 
+[17:41:00]W:	 [Step 1/6] #13 [ruff 1/2] RUN ruff check app --select E9,F63,F7,F82
+[17:41:01]W:	 [Step 1/6] #13 0.947 F821 Undefined name `undefined_value`
+[17:41:01]W:	 [Step 1/6] #13 0.947  --> app/_lr6_bad_ruff.py:2:12
+[17:41:01]W:	 [Step 1/6] #13 0.947   |
+[17:41:01]W:	 [Step 1/6] #13 0.947 1 | def broken():
+[17:41:01]W:	 [Step 1/6] #13 0.947 2 |     return undefined_value
+[17:41:01]W:	 [Step 1/6] #13 0.947   |            ^^^^^^^^^^^^^^^
+[17:41:01]W:	 [Step 1/6] #13 0.947 
+[17:41:01]W:	 [Step 1/6] #13 0.947 Found 1 error.
+[17:41:01]W:	 [Step 1/6] #13 ERROR: process "/bin/sh -c ruff check app --select E9,F63,F7,F82" did not complete successfully: exit code: 1
+[17:41:02]W:	 [Step 1/6] ------
+[17:41:02]W:	 [Step 1/6]  > [ruff 1/2] RUN ruff check app --select E9,F63,F7,F82:
+[17:41:02]W:	 [Step 1/6] 0.947 F821 Undefined name `undefined_value`
+[17:41:02]W:	 [Step 1/6] 0.947  --> app/_lr6_bad_ruff.py:2:12
+[17:41:02]W:	 [Step 1/6] 0.947   |
+[17:41:02]W:	 [Step 1/6] 0.947 1 | def broken():
+[17:41:02]W:	 [Step 1/6] 0.947 2 |     return undefined_value
+[17:41:02]W:	 [Step 1/6] 0.947   |            ^^^^^^^^^^^^^^^
+[17:41:02]W:	 [Step 1/6] 0.947 
+[17:41:02]W:	 [Step 1/6] 0.947 Found 1 error.
+[17:41:02]W:	 [Step 1/6] ------
+[17:41:02]W:	 [Step 1/6] Dockerfile:13
+[17:41:02]W:	 [Step 1/6] --------------------
+[17:41:02]W:	 [Step 1/6]   11 |     
+[17:41:02]W:	 [Step 1/6]   12 |     FROM tools AS ruff
+[17:41:02]W:	 [Step 1/6]   13 | >>> RUN ruff check app --select E9,F63,F7,F82
+[17:41:02]W:	 [Step 1/6]   14 |     RUN ruff check app
+[17:41:02]W:	 [Step 1/6]   15 |     
+[17:41:02]W:	 [Step 1/6] --------------------
+[17:41:02]W:	 [Step 1/6] ERROR: failed to build: failed to solve: process "/bin/sh -c ruff check app --select E9,F63,F7,F82" did not complete successfully: exit code: 1
+[17:41:02]W:	 [Step 1/6] Process exited with code 1
+[17:41:02]E:	 [Step 1/6] Process exited with code 1 (Step: Ruff (quality) (Command Line))
+[17:41:02]i:	 [Step 1/6] Changed build status to failed due to build problem: simpleRunnerRUNNER_1_1
+[17:41:02]E:	 [Step 1/6] Step Ruff (quality) (Command Line) failed
+[17:41:02]W: Step 2/6: Bandit (security) (Command Line)
+[17:41:02]W:	 [Step 2/6] Build step Bandit (security) (Command Line) is skipped because the previous step has failed
+[17:41:02]W: Step 3/6: detect-secrets (secrets) (Command Line)
+[17:41:02]W:	 [Step 3/6] Build step detect-secrets (secrets) (Command Line) is skipped because the previous step has failed
+[17:41:02]W: Step 4/6: Build image (Command Line)
+[17:41:02]W:	 [Step 4/6] Build step Build image (Command Line) is skipped because the previous step has failed
+[17:41:02]W: Step 5/6: Push image (Command Line)
+[17:41:02]W:	 [Step 5/6] Build step Push image (Command Line) is skipped because the previous step has failed
+[17:41:02]W: Step 6/6: Deploy STAGE (Command Line)
+[17:41:02]W:	 [Step 6/6] Build step Deploy STAGE (Command Line) is skipped because the previous step has failed
+[17:41:02]i: Stopping performance monitoring process
+[17:41:07]i: Performance monitoring process stopped
+[17:41:07]i: Publishing performance monitoring build stages data
+[17:41:07] : Publishing artifacts
+[17:41:07] :	 [Publishing artifacts] Collecting files to publish: [/opt/buildagent/system/perfmon/temp/203/perfmon.csv=>.teamcity/perfmon/, /opt/buildagent/temp/agentTmp/build_stages.txt=>.teamcity/perfmon/]
+[17:41:07] : Publishing internal artifacts
+[17:41:07] :	 [Publishing artifacts] Publishing 2 files using [WebPublisher]: /opt/buildagent/system/perfmon/temp/203/perfmon.csv, /opt/buildagent/temp/agentTmp/build_stages.txt => .teamcity/perfmon
+[17:41:07] :	 [Publishing artifacts] Publishing 2 files using [ArtifactsCachePublisherImpl]: /opt/buildagent/system/perfmon/temp/203/perfmon.csv, /opt/buildagent/temp/agentTmp/build_stages.txt => .teamcity/perfmon
+[17:41:07]i:	 [Publishing artifacts] Will publish 2 artifact(s) to TeamCity node with id MAIN_SERVER
+[17:41:07] :	 [Publishing internal artifacts] Publishing 1 file using [WebPublisher]
+[17:41:07] :	 [Publishing internal artifacts] Publishing 1 file using [ArtifactsCachePublisherImpl]
+[17:41:07]i:	 [Publishing internal artifacts] Will publish 1 artifact(s) to TeamCity node with id MAIN_SERVER
+[17:41:08] : Publishing internal artifacts
+[17:41:08] : Build finished

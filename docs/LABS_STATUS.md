@@ -7,7 +7,7 @@
 | LR3 | Контейнеризация | DONE | Dockerfile и Compose (app + PostgreSQL 16 + том), вход/студенты, три ВМ с Docker; сохранность проверена после `down/up` и перезагрузки ВМ; отчёт `docs/reports/ЛР3, Гурьев Сергей, 241-3211.docx` создан и проверен 26.11.2026 |
 | LR4 | Непрерывная интеграция | DONE | TeamCity 2026.2.2 на TEST, агент `test-agent`; сборки feature/dev/prod успешны; теги `dev`, `prod`, `2`, `3` в Docker Hub; отчёт `docs/reports/ЛР4, Гурьев Сергей, 241-3211.docx` создан и проверен 26.11.2026 |
 | LR5 | Непрерывная доставка | DONE | Редактирование студента (APP-04), PR #8, feature-сборка #5, dev-сборка #6 с автодеплоем STAGE; проверено редактирование и аудит; отчёт `docs/reports/ЛР5, Гурьев Сергей, 241-3211.docx` создан и проверен 04.12.2026 |
-| LR6 | Статический анализ | TODO | Quality/security/secret gates |
+| LR6 | Статический анализ | DONE | Ruff, Bandit и detect-secrets в TeamCity; успешная сборка #8 и падения #9/#10/#12; отчёт `docs/reports/ЛР6, Гурьев Сергей, 241-3211.docx` создан и проверен 08.12.2026 |
 | LR7 | Автоматизированное тестирование | TODO | Unit/integration tests, >=40% функционала |
 | LR8 | Миграции БД | TODO | Schema-as-code, migrations, backup, PROD pipeline |
 
@@ -86,3 +86,16 @@ TeamCity собрал feature-ветку (#5, без публикации), за
 Отчёт `docs/reports/ЛР5, Гурьев Сергей, 241-3211.docx` и PDF созданы,
 9 страниц, 5 рисунков, 2 таблицы; проверены рендером. Статус ЛР5 — DONE.
 Evidence: `docs/evidence/lr05/`.
+
+## ЛР6 — 2026-12-08
+
+В TeamCity добавлены три шага статического анализа перед сборкой образа:
+Ruff (качество, BLOCKER-правила E9/F63/F7/F82), Bandit (безопасность,
+HIGH — аналог CRITICAL) и detect-secrets (любой секрет). Проверки выполняются
+в Docker-стадиях `ci/analysis/Dockerfile`. Успешная сборка #8 прошла все
+три проверки; демонстрационные ветки упали: #9 — Ruff F821, #10 — Bandit B602,
+#12 — detect-secrets AWS Access Key. Из скриптов создания ВМ убран
+захардкоженный пароль (теперь `VM_PASSWORD`).
+Отчёт `docs/reports/ЛР6, Гурьев Сергей, 241-3211.docx` и PDF созданы,
+10 страниц, 5 рисунков, 3 таблицы; проверены рендером. Статус ЛР6 — DONE.
+Evidence: `docs/evidence/lr06/`.

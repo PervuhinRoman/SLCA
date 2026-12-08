@@ -14,7 +14,7 @@ param(
   [Parameter(Mandatory = $true)][int]$SshPort,
   [Parameter(Mandatory = $true)][string]$Mac,
   [string]$User = 'student',
-  [string]$Password = 'StudentLedger2026!',
+  [string]$Password = $env:VM_PASSWORD,
   [int]$MemoryMb = 3072,
   [int]$Cpus = 2,
   [int]$DiskMb = 20480,
@@ -23,6 +23,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $Password) { throw 'Set VM_PASSWORD environment variable before running this script.' }
 if (-not (Test-Path $Iso)) { throw "ISO not found: $Iso" }
 
 $vmDir = Join-Path $env:USERPROFILE "VirtualBox VMs\$Name"

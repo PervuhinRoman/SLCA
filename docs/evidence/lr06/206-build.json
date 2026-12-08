@@ -1,0 +1,1 @@
+{"id":206,"number":"12","status":"FAILURE","state":"finished","branchName":"demo/lr6-secret-leak","statusText":"Exit code 1 (Step: detect-secrets (secrets) (Command Line))"}
