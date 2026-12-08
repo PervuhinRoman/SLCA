@@ -989,3 +989,36 @@ Times New Roman, без абзацев про ограничения. Прове
 попросить Романа поставить Approve на PR #8 (если GitHub разрешает review
 после merge). Токен Docker Hub по-прежнему только в TeamCity, при утечке
 отозвать.
+
+## ЛР6 — статический анализ, 2026-12-08
+
+**Задача и границы.** Встроить в пайплайн TeamCity минимум два статических
+анализатора и настроить падение сборки на максимальной критичности. ЛР7 и
+далее не начинались.
+
+**Сделано.** Выбраны три анализатора: Ruff 0.17.6 (качество), Bandit 1.9.4
+(безопасность), detect-secrets 1.5.0 (секреты). Проверки описаны в
+`ci/analysis/Dockerfile` отдельными стадиями `ruff`, `bandit`, `secrets`;
+правила Ruff — в `pyproject.toml`; поиск секретов — `ci/analysis/check_secrets.py`.
+Из `scripts/lr02/provision-vm.ps1` и `scripts/lr03/create-vm.ps1` убран
+захардкоженный пароль, теперь используется `VM_PASSWORD`.
+
+**TeamCity.** В конфигурации `Build and push image` шаги идут в порядке:
+Ruff (quality), Bandit (security), detect-secrets (secrets), Build image,
+Push image, Deploy STAGE. На время демонстрации падений шаги сборки/деплоя
+переводились в `skip`, после — возвращены в `default`.
+
+**Сборки.** #8 (`feature/lr6-static-analysis`) — SUCCESS, все проверки
+прошли (`All checks passed!`, `No secrets found`). #9
+(`demo/lr6-ruff-blocker`) — FAILURE, Ruff `F821 Undefined name`.
+#10 (`demo/lr6-bandit-critical`) — FAILURE, Bandit `B602`, Severity High.
+#12 (`demo/lr6-secret-leak`) — FAILURE, detect-secrets `SECRET ... AWS Access Key`.
+Демонстрационные ветки в dev не сливались.
+
+**Отчёт ЛР6.** `docs/reports/ЛР6, Гурьев Сергей, 241-3211.docx` и PDF,
+9 страниц, 5 рисунков, 2 таблицы; титул «Выполнили», заголовки заглавными,
+Times New Roman, без абзацев про ограничения. Проверен рендером.
+Статус ЛР6 — DONE. Evidence: `docs/evidence/lr06/`.
+
+**Осталось.** Закоммитить отчёт/evidence и открыть PR в dev; слить после
+проверки.
