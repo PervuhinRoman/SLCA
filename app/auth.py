@@ -10,8 +10,8 @@ from sqlalchemy.orm import Session
 from app.db.models import RefreshSession, User
 from app.logging import log_failure, logger
 from app.security import (
-    NotAuthenticated,
     REFRESH_COOKIE,
+    NotAuthenticated,
     clear_auth_cookies,
     current_user,
     decode_token,

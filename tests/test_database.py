@@ -2,12 +2,12 @@ from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
 import pytest
-from alembic import command
 from alembic.config import Config
-from sqlalchemy import func, inspect, select, text
+from sqlalchemy import func, inspect, select
 from sqlalchemy.exc import DataError, IntegrityError
 
-from app.db.models import User, Student, AuditLog, RefreshSession
+from alembic import command
+from app.db.models import AuditLog, RefreshSession, Student, User
 from app.db.session import transaction
 
 pytestmark = pytest.mark.integration
