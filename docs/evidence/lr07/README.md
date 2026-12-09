@@ -27,6 +27,7 @@ JUnit XML публикуется как артефакт `lr7/pytest.xml`. Шт�
 | #19 | `feature/lr7-app05-pytest` | SUCCESS | 63 теста, публикация не требуется |
 | #20 | `dev` | SUCCESS | 63 теста, push `dev`, деплой STAGE |
 | #14 | `demo/lr7-broken-role` | FAILURE | 1 failed, 62 passed; Build/Push/Deploy пропущены |
+| #21 | `prod` | SUCCESS | 63 теста, push `prod`, деплой STAGE не требуется |
 
 ## STAGE
 
@@ -43,14 +44,15 @@ JUnit XML публикуется как артефакт `lr7/pytest.xml`. Шт�
 | `03-demo-fail.png` | Падение #14 на тесте смены роли |
 | `04-pr-merged.png` | PR #11 слит в dev |
 | `05-stage-users.png` | Страница пользователей на STAGE |
+| `06-prod-success.png`, `06-prod-success-tests.png` | Prod-сборка #21, 63 теста |
 | `307-build-log.txt` | Лог feature-сборки, `63 passed` |
 | `308-build-log.txt` | Лог dev-сборки, `63 passed`, push, деплой |
 | `302-build-log.txt` | Лог падения, `1 failed, 62 passed`, шаги 5–7 skipped |
 | `pytest.xml` | JUnit XML на 63 теста |
 | `pr11.json` | PR #11: merged, merge commit |
-| `302/307/308-build.json` | Статусы сборок |
+| `309-build-log.txt` | Лог prod-сборки #21: pytest, push `prod`, деплой пропущен |
+| `302/307/308/309-build.json` | Статусы сборок |
 
 ## Осталось
 
-- Прогон `prod` после merge PR #13 (`dev → prod`).
 - Отчёт ЛР7 (DOCX/PDF) — за Р. Первухиным.
