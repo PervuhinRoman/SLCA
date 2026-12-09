@@ -44,4 +44,5 @@ docker run --name "$suite" --network "$network" \
     --env "TEST_DATABASE_URL=postgresql+psycopg://studentledger:$db_password@$database/$db_name" \
     "$image" || test_status=$?
 docker cp "$suite:/tmp/pytest.xml" "$report"
+python3 ci/testing/teamcity_report.py "$report" || true
 exit "$test_status"
