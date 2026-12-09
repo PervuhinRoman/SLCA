@@ -1,8 +1,8 @@
-"""APP-02/APP-03/APP-04: authentication, students, RBAC and audit."""
+"""APP-02–APP-04 and APP-06: authentication, students, RBAC and audit."""
 from uuid import uuid4
 
 import pytest
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 
 from app.db.models import AuditLog, RefreshSession, Student, User
 from app.db.session import transaction
@@ -34,10 +34,10 @@ def add_user(database, login, role, password=PASSWORD, active=True):
         return user.id
 
 
-def add_student(database, user_id, last_name, login):
+def add_student(database, user_id, last_name, education_form="очная"):
     with transaction(database) as session:
         session.add(Student(user_id=user_id, last_name=last_name, first_name="Тест",
-                            admission_year=2025, education_form="очная",
+                            admission_year=2025, education_form=education_form,
                             group_name="TEST-1"))
 
 
@@ -104,8 +104,9 @@ def test_inactive_account_cannot_login(client, database):
     assert client.cookies.get("access_token") is None
 
 
-def test_protected_page_redirects_to_login(client):
-    response = client.get("/students", follow_redirects=False)
+@pytest.mark.parametrize("path", ["/students", "/students/count"])
+def test_protected_page_redirects_to_login(client, path):
+    response = client.get(path, follow_redirects=False)
     assert response.status_code == 303
     assert response.headers["location"] == "/login"
 
@@ -165,13 +166,15 @@ def test_duplicate_login_is_rejected(admin, database):
 def test_student_sees_only_own_record(client, database):
     own_id = add_user(database, "s-own", "student")
     other_id = add_user(database, "s-other", "student")
-    add_student(database, own_id, "Собственный", "s-own")
-    add_student(database, other_id, "Чужой", "s-other")
+    add_student(database, own_id, "Собственный")
+    add_student(database, other_id, "Чужой")
 
     assert login(client, "s-own").status_code == 303
     page = client.get("/students")
     assert "Собственный" in page.text
     assert "Чужой" not in page.text
+    assert 'href="/students/count"' not in page.text
+    assert client.get("/students/count?education_form=очная").status_code == 403
     assert client.get("/students/new", follow_redirects=False).status_code == 403
 
 
@@ -179,15 +182,56 @@ def test_teacher_sees_all_but_cannot_create(client, database):
     add_user(database, "teacher", "teacher")
     first = add_user(database, "s-1", "student")
     second = add_user(database, "s-2", "student")
-    add_student(database, first, "Первый", "s-1")
-    add_student(database, second, "Второй", "s-2")
+    add_student(database, first, "Первый")
+    add_student(database, second, "Второй")
 
     assert login(client, "teacher").status_code == 303
     page = client.get("/students")
     assert "Первый" in page.text and "Второй" in page.text
+    assert 'href="/students/count"' in page.text
+    response = client.get("/students/count", params={"education_form": "очная"})
+    assert response.status_code == 200
+    assert "Количество студентов: <strong>2</strong>" in response.text
     assert client.get("/students/new", follow_redirects=False).status_code == 403
     assert client.post("/students/new", data=STUDENT_FORM,
                        follow_redirects=False).status_code == 403
+
+
+def test_student_count_matches_sql(admin, database):
+    assert 'href="/students/count"' in admin.get("/students").text
+
+    url = "/students/count"
+    initial = admin.get(url)
+    assert initial.status_code == 200
+    assert "Количество студентов:" not in initial.text
+
+    empty = admin.get(url, params={"education_form": "очная"})
+    assert empty.status_code == 200
+    assert "Количество студентов: <strong>0</strong>" in empty.text
+
+    # Include a stored value outside the choices accepted by current edit forms.
+    for index, form in enumerate(("очная", "очная", "заочная", "вечерняя")):
+        user_id = add_user(database, f"s-count-{index}", "student")
+        add_student(database, user_id, "Студент", form)
+
+    with transaction(database) as session:
+        for form in ("очная", "очно-заочная", "заочная", "вечерняя"):
+            expected = session.scalar(
+                text("SELECT count(*) FROM students WHERE education_form = :form"),
+                {"form": form},
+            )
+            response = admin.get(url, params={"education_form": form})
+            assert response.status_code == 200
+            assert f'<option value="{form}" selected>' in response.text
+            assert f"Количество студентов: <strong>{expected}</strong>" in response.text
+
+
+@pytest.mark.parametrize("form", ["", "неизвестная"])
+def test_student_count_rejects_invalid_form(admin, form):
+    response = admin.get("/students/count", params={"education_form": form})
+    assert response.status_code == 400
+    assert "Выберите форму обучения из списка." in response.text
+    assert "Количество студентов:" not in response.text
 
 
 def test_refresh_rotates_token(client, database):
@@ -317,7 +361,7 @@ def test_stale_edit_preserves_newer_values_and_does_not_write_audit(admin, datab
 
 def test_teacher_and_student_cannot_edit(client, database):
     teacher_id = add_user(database, "teacher", "teacher")
-    add_student(database, teacher_id, "Учитель", "teacher")
+    add_student(database, teacher_id, "Учитель")
     student_id = _student_id(database, "Учитель")
 
     assert login(client, "teacher").status_code == 303
@@ -327,7 +371,7 @@ def test_teacher_and_student_cannot_edit(client, database):
 
     client.post("/logout", follow_redirects=False)
     own_id = add_user(database, "s-own", "student")
-    add_student(database, own_id, "Собственный", "s-own")
+    add_student(database, own_id, "Собственный")
     own_student_id = _student_id(database, "Собственный")
     assert login(client, "s-own").status_code == 303
     assert client.get(f"/students/{own_student_id}/edit",
