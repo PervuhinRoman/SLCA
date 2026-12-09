@@ -8,7 +8,7 @@
 | LR4 | Непрерывная интеграция | DONE | TeamCity 2026.2.2 на TEST, агент `test-agent`; сборки feature/dev/prod успешны; теги `dev`, `prod`, `2`, `3` в Docker Hub; отчёт `docs/reports/ЛР4, Гурьев Сергей, 241-3211.docx` создан и проверен 26.11.2026 |
 | LR5 | Непрерывная доставка | DONE | Редактирование студента (APP-04), PR #8, feature-сборка #5, dev-сборка #6 с автодеплоем STAGE; проверено редактирование и аудит; отчёт `docs/reports/ЛР5, Гурьев Сергей, 241-3211.docx` создан и проверен 04.12.2026 |
 | LR6 | Статический анализ | DONE | Ruff, Bandit и detect-secrets в TeamCity; успешная сборка #8 и падения #9/#10/#12; отчёт `docs/reports/ЛР6, Гурьев Сергей, 241-3211.docx` создан и проверен 08.12.2026 |
-| LR7 | Автоматизированное тестирование | IN_PROGRESS | APP-05, 63 теста (6/14 FR, 42,9%), шаг pytest в TeamCity; feature #19 и dev #20 успешны, demo #14 упала; STAGE обновлён (0002); осталось prod и отчёт |
+| LR7 | Автоматизированное тестирование | IN_PROGRESS | APP-05, 63 теста (6/14 FR, 42,9%), шаг pytest в TeamCity; feature #19, dev #20 и prod #21 успешны, demo #14 упала; STAGE обновлён (0002); осталось отчёт |
 | LR8 | Миграции БД | TODO | Schema-as-code, migrations, backup, PROD pipeline |
 
 ## Правило статусов
