@@ -1,7 +1,7 @@
 """One explicit transaction per operation; schema is managed only by Alembic."""
+from collections.abc import Iterator
 from contextlib import contextmanager
 from functools import lru_cache
-from collections.abc import Iterator
 
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session

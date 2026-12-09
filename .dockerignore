@@ -10,7 +10,6 @@ __pycache__
 .env
 docs
 tests
-scripts
 *.md
 !requirements.txt
 Dockerfile

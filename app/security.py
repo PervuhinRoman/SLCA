@@ -1,4 +1,5 @@
 """Password hashing, JWT issuing and request authentication dependencies."""
+import re
 from collections.abc import Callable, Iterator
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -7,7 +8,7 @@ from uuid import UUID, uuid4
 from fastapi import Depends, Request
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-from sqlalchemy import select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -17,6 +18,9 @@ from app.db.session import transaction
 ACCESS_COOKIE = "access_token"
 REFRESH_COOKIE = "refresh_token"
 ALGORITHM = "HS256"
+LOGIN_RE = re.compile(r"[A-Za-z0-9._-]{3,128}")
+LOGIN_ERROR = "Логин: от 3 до 128 символов, латинские буквы, цифры, точка, дефис или подчёркивание."
+BCRYPT_LENGTH_MESSAGE = "Пароль: не менее 8 символов и не более 72 байт в UTF-8."
 
 password_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
@@ -36,6 +40,10 @@ def hash_password(password: str) -> str:
     return password_context.hash(password)
 
 
+def valid_new_password(password: str) -> bool:
+    return len(password) >= 8 and len(password.encode("utf-8")) <= 72 and "\0" not in password
+
+
 def verify_password(password: str, password_hash: str) -> bool:
     try:
         return password_context.verify(password, password_hash)
@@ -44,7 +52,7 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 
 def verify_dummy(password: str) -> None:
-    password_context.verify(password, _DUMMY_HASH)
+    verify_password(password, _DUMMY_HASH)
 
 
 def _secret() -> str:
@@ -56,6 +64,7 @@ def _encode(user: User, token_type: str, lifetime: timedelta, jti: str | None = 
     payload = {
         "sub": str(user.id),
         "role": user.role,
+        "ver": user.auth_version,
         "type": token_type,
         "iat": int(now.timestamp()),
         "exp": int((now + lifetime).timestamp()),
@@ -127,9 +136,8 @@ def get_db() -> Iterator[Session]:
         yield session
 
 
-def resolve_user(request: Request, db: Session) -> User | None:
+def resolve_user(token: str | None, db: Session) -> User | None:
     """Return the active user for a valid access cookie, otherwise None."""
-    token = request.cookies.get(ACCESS_COOKIE)
     if not token:
         return None
     try:
@@ -138,13 +146,37 @@ def resolve_user(request: Request, db: Session) -> User | None:
     except (NotAuthenticated, ValueError):
         return None
     user = db.get(User, user_id)
-    if user is None or not user.is_active:
+    if user is None or not accepts_session(user, payload):
         return None
     return user
 
 
-def current_user(request: Request, db: Session = Depends(get_db)) -> User:
-    user = resolve_user(request, db)
+def accepts_session(user: User, payload: dict) -> bool:
+    # Tokens issued before APP-05 belong to version zero.
+    return (
+        user.is_active and not user.password_reset_pending
+        and payload.get("ver", 0) == user.auth_version
+    )
+
+
+def invalidate_sessions(db: Session, user: User) -> None:
+    user.auth_version += 1
+    db.execute(
+        update(RefreshSession)
+        .where(RefreshSession.user_id == user.id, RefreshSession.revoked_at.is_(None))
+        .values(revoked_at=func.greatest(func.clock_timestamp(), RefreshSession.created_at))
+    )
+
+
+def require_access_cookie(request: Request) -> str:
+    token = request.cookies.get(ACCESS_COOKIE)
+    if not token:
+        raise NotAuthenticated
+    return token
+
+
+def current_user(token: str = Depends(require_access_cookie), db: Session = Depends(get_db)) -> User:
+    user = resolve_user(token, db)
     if user is None:
         raise NotAuthenticated
     return user
@@ -163,8 +195,8 @@ def revoke_refresh(db: Session, token: str | None) -> None:
     if not token:
         return
     session = db.scalar(
-        select(RefreshSession).where(RefreshSession.token_digest == token_digest(token))
+        select(RefreshSession).where(RefreshSession.token_digest == token_digest(token)).with_for_update()
     )
     if session is not None and session.revoked_at is None:
-        session.revoked_at = datetime.now(timezone.utc)
+        session.revoked_at = max(datetime.now(timezone.utc), session.created_at)
         db.flush()

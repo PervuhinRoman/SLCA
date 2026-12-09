@@ -1,0 +1,16 @@
+# TeamCity agent with Docker CLI and static analysis tools (LR6).
+# Docker and SSH are used by the build/deploy steps; Python tools run the checks.
+FROM jetbrains/teamcity-agent:latest
+
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        python3-venv python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv /usr/local/analysis \
+    && /usr/local/analysis/bin/pip install --no-cache-dir \
+        ruff==0.17.6 bandit==1.9.4 detect-secrets==1.5.0
+ENV PATH="/usr/local/analysis/bin:${PATH}"
+
+USER buildagent

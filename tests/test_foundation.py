@@ -6,7 +6,7 @@ from pydantic import ValidationError
 from sqlalchemy.exc import OperationalError
 from starlette.routing import Route
 
-from app.config import Settings, ConfigurationError, get_settings
+from app.config import ConfigurationError, Settings, get_settings
 from app.main import app
 
 
@@ -15,8 +15,12 @@ def test_health_without_database(monkeypatch, tmp_path):
     with TestClient(app) as client:
         assert client.get("/health").json() == {"status": "ok"}
         assert client.get("/health").status_code == 200
-        for path in ("/docs", "/redoc", "/openapi.json", "/users"):
+        for path in ("/docs", "/redoc", "/openapi.json"):
             assert client.get(path).status_code == 404
+        for path in ("/users", "/audit"):
+            response = client.get(path, follow_redirects=False)
+            assert response.status_code == 303
+            assert response.headers["location"] == "/login"
 
 
 @pytest.mark.parametrize("url", ["secret-invalid", "sqlite:///secret", "postgresql://u:secret@localhost/db"])

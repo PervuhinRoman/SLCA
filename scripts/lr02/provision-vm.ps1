@@ -24,9 +24,11 @@ param(
   [Parameter(Mandatory = $true)][string]$Netplan,
   [string]$VBoxManage = 'C:\Program Files\Oracle\VirtualBox\VBoxManage.exe',
   [string]$User = 'student',
-  [string]$Password = 'StudentLedger2026!',
+  [string]$Password = $env:VM_PASSWORD,
   [string]$RepoUrl = 'https://github.com/PervuhinRoman/SLCA.git'
 )
+
+if (-not $Password) { throw 'Set VM_PASSWORD environment variable before running this script.' }
 
 $ErrorActionPreference = 'Stop'
 $chunkSize = 900

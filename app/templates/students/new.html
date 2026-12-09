@@ -56,6 +56,10 @@
 
   <h2>Учётная запись для входа</h2>
   <p class="muted">Студент сможет войти и увидеть только собственную запись.</p>
+  {% if account %}
+  <input type="hidden" name="account_id" value="{{ account.id }}">
+  <p>Профиль будет связан с учётной записью <strong>{{ account.login }}</strong>.</p>
+  {% else %}
 
   <label for="login">Логин</label>
   <input id="login" name="login" type="text" maxlength="128" autocomplete="off"
@@ -64,10 +68,11 @@
   {% if errors.login %}<p class="field-error">{{ errors.login }}</p>{% endif %}
 
   <label for="password">Пароль</label>
-  <input id="password" name="password" type="password" minlength="8" maxlength="128"
+  <input id="password" name="password" type="password" minlength="8" maxlength="72"
          autocomplete="new-password" required>
-  <p class="hint">Не короче 8 символов. Передайте пароль студенту лично.</p>
+  <p class="hint">От 8 символов, до 72 байт в UTF-8. Передайте пароль студенту лично.</p>
   {% if errors.password %}<p class="field-error">{{ errors.password }}</p>{% endif %}
+  {% endif %}
 
   <div class="actions">
     <button type="submit" class="primary">Сохранить</button>

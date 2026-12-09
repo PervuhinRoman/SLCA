@@ -1,4 +1,4 @@
-"""APP-01 entities. Authentication and product operations arrive in later PRs."""
+"""Persistent entities for authentication, profiles and audit."""
 from datetime import datetime
 from uuid import UUID, uuid4
 
@@ -27,6 +27,14 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(512))
     role: Mapped[str] = mapped_column(String(20))
     is_active: Mapped[bool] = mapped_column(Boolean, server_default="true")
+    auth_version: Mapped[int] = mapped_column(Integer, server_default="0")
+    password_reset_pending: Mapped[bool] = mapped_column(Boolean, server_default="false")
+
+
+class Teacher(Base):
+    __tablename__ = "teachers"
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), primary_key=True)
 
 
 class Student(Base):

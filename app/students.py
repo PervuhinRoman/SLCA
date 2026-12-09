@@ -1,20 +1,29 @@
-"""Student list and creation (FR-01, FR-02, SEC-09, SEC-10, UI-01–UI-04)."""
+"""Student list, creation and editing (FR-01–FR-03, SEC-09, SEC-10)."""
+import json
 import re
+from hashlib import sha256
+from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+from starlette.datastructures import FormData
 
 from app.db.models import AuditLog, Student, User
-from app.security import get_db, hash_password, require_roles
+from app.security import (
+    BCRYPT_LENGTH_MESSAGE,
+    LOGIN_ERROR,
+    LOGIN_RE,
+    get_db,
+    hash_password,
+    require_roles,
+    valid_new_password,
+)
 from app.templating import templates
 
 router = APIRouter()
-
-LOGIN_RE = re.compile(r"^[A-Za-z0-9._-]{3,128}$")
-
 
 def _values(form) -> dict[str, str]:
     return {
@@ -29,7 +38,7 @@ def _values(form) -> dict[str, str]:
     }
 
 
-def validate(values: dict[str, str]) -> dict[str, str]:
+def validate(values: dict[str, str], *, with_account: bool = True) -> dict[str, str]:
     errors: dict[str, str] = {}
     if not values["last_name"]:
         errors["last_name"] = "Укажите фамилию."
@@ -55,11 +64,11 @@ def validate(values: dict[str, str]) -> dict[str, str]:
     elif len(values["group_name"]) > 64:
         errors["group_name"] = "Группа: не более 64 символов."
 
-    if not LOGIN_RE.fullmatch(values["login"]):
-        errors["login"] = ("Логин: от 3 до 128 символов, латинские буквы, цифры, "
-                           "точка, дефис или подчёркивание.")
-    if not 8 <= len(values["password"]) <= 128:
-        errors["password"] = "Пароль: от 8 до 128 символов."
+    if with_account:
+        if not LOGIN_RE.fullmatch(values["login"]):
+            errors["login"] = LOGIN_ERROR
+        if not valid_new_password(values["password"]):
+            errors["password"] = BCRYPT_LENGTH_MESSAGE
     return errors
 
 
@@ -76,15 +85,21 @@ def students_list(request: Request, user: User = Depends(require_roles(
         "current_user": user,
         "students": rows,
         "created": request.query_params.get("created") == "1",
+        "updated": request.query_params.get("updated") == "1",
     })
 
 
 @router.get("/students/new")
-def student_form(request: Request, user: User = Depends(require_roles("administrator"))):
+def student_form(request: Request, account: UUID | None = None,
+                 user: User = Depends(require_roles("administrator")), db: Session = Depends(get_db)):
+    existing = db.get(User, account) if account is not None else None
+    if account is not None and not _available_student_account(db, existing):
+        raise HTTPException(status_code=404)
     return templates.TemplateResponse(request, "students/new.html", {
         "current_user": user,
         "values": {},
         "errors": {},
+        "account": existing,
     })
 
 
@@ -92,9 +107,21 @@ def student_form(request: Request, user: User = Depends(require_roles("administr
 async def student_create(request: Request,
                          user: User = Depends(require_roles("administrator")),
                          db: Session = Depends(get_db)):
-    values = _values(await request.form())
-    errors = validate(values)
-    if not errors:
+    form = await request.form()
+    values = _values(form)
+    account_id = form.get("account_id")
+    existing = None
+    if account_id:
+        try:
+            existing = db.get(User, UUID(str(account_id)), with_for_update=True)
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Проверьте выбранную учётную запись.") from None
+        if not _available_student_account(db, existing):
+            raise HTTPException(status_code=409, detail=(
+                "Учётная запись уже связана с профилем или её роль изменилась. Выберите другую запись."
+            ))
+    errors = validate(values, with_account=existing is None)
+    if not errors and existing is None:
         login_taken = db.scalar(select(User.id).where(User.login == values["login"]))
         if login_taken is not None:
             errors["login"] = "Логин уже занят."
@@ -104,15 +131,18 @@ async def student_create(request: Request,
             "current_user": user,
             "values": values,
             "errors": errors,
+            "account": existing,
         }, status_code=400)
 
     try:
         with db.begin_nested():
-            account = User(login=values["login"],
-                           password_hash=hash_password(values["password"]),
-                           role="student")
-            db.add(account)
-            db.flush()
+            account = existing
+            if account is None:
+                account = User(login=values["login"],
+                               password_hash=hash_password(values["password"]),
+                               role="student")
+                db.add(account)
+                db.flush()
             student = Student(
                 user_id=account.id,
                 last_name=values["last_name"],
@@ -128,7 +158,9 @@ async def student_create(request: Request,
                             object_type="student", object_id=student.id,
                             result="success"))
             db.flush()
-    except IntegrityError:
+    except IntegrityError as error:
+        if getattr(getattr(error.orig, "diag", None), "constraint_name", None) != "uq_users_login":
+            raise
         values["password"] = ""
         return templates.TemplateResponse(request, "students/new.html", {
             "current_user": user,
@@ -137,3 +169,79 @@ async def student_create(request: Request,
         }, status_code=400)
 
     return RedirectResponse("/students?created=1", status_code=303)
+
+
+def _available_student_account(db: Session, account: User | None) -> bool:
+    return (
+        account is not None and account.role == "student"
+        and db.scalar(select(Student.id).where(Student.user_id == account.id)) is None
+    )
+
+
+def _edit_context(user: User, student: Student) -> dict[str, object]:
+    values = {
+        "last_name": student.last_name,
+        "first_name": student.first_name,
+        "patronymic": student.patronymic or "",
+        "admission_year": str(student.admission_year),
+        "education_form": student.education_form,
+        "group_name": student.group_name,
+    }
+    snapshot = json.dumps([str(student.id), values], sort_keys=True).encode("utf-8")
+    return {
+        "current_user": user,
+        "student_id": student.id,
+        "values": values,
+        "edit_version": sha256(snapshot).hexdigest(),
+        "errors": {},
+    }
+
+
+async def _read_edit_form(request: Request) -> FormData:
+    return await request.form()
+
+
+@router.get("/students/{student_id}/edit")
+def student_edit_form(student_id: UUID, request: Request,
+                      user: User = Depends(require_roles("administrator")),
+                      db: Session = Depends(get_db)):
+    student = db.get(Student, student_id)
+    if student is None:
+        raise HTTPException(status_code=404)
+    return templates.TemplateResponse(request, "students/edit.html", _edit_context(user, student))
+
+
+@router.post("/students/{student_id}/edit")
+def student_update(student_id: UUID, request: Request,
+                   user: User = Depends(require_roles("administrator")),
+                   db: Session = Depends(get_db),
+                   form: FormData = Depends(_read_edit_form)):
+    # Hold the row lock from the version check through the write and audit.
+    student = db.get(Student, student_id, with_for_update=True)
+    if student is None:
+        raise HTTPException(status_code=404)
+    context = _edit_context(user, student)
+    if form.get("edit_version") != context["edit_version"]:
+        return templates.TemplateResponse(
+            request, "students/edit.html", context | {"conflict": True}, status_code=409
+        )
+
+    values = _values(form)
+    errors = validate(values, with_account=False)
+    if errors:
+        return templates.TemplateResponse(
+            request, "students/edit.html", context | {"values": values, "errors": errors},
+            status_code=400,
+        )
+
+    student.last_name = values["last_name"]
+    student.first_name = values["first_name"]
+    student.patronymic = values["patronymic"] or None
+    student.admission_year = int(values["admission_year"])
+    student.education_form = values["education_form"]
+    student.group_name = values["group_name"]
+    db.add(AuditLog(user_id=user.id, operation="student.update",
+                    object_type="student", object_id=student.id,
+                    result="success"))
+    db.flush()
+    return RedirectResponse("/students?updated=1", status_code=303)
