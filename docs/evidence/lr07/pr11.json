@@ -1,0 +1,10 @@
+{
+  "number": 11,
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-12-09T18:21:18Z",
+  "merge_commit_sha": "2834e2647cd559636717f80f2aa1dd1105c79c8c",
+  "merged_by": "Ahdyshba",
+  "head": "feature/lr7-app05-pytest",
+  "base": "dev"
+}
