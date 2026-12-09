@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Пользователи — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Пользователи</h1>
+  <a class="primary" href="/users/new">Создать пользователя</a>
+</div>
+<div class="table-scroll">
+  <table class="table">
+    <thead><tr><th>Логин</th><th>Роль</th><th>Статус</th></tr></thead>
+    <tbody>
+      {% for account in accounts %}
+      <tr>
+        <td><a href="/users/{{ account.id }}">{{ account.login }}</a></td>
+        <td>{{ role_labels[account.role] }}</td>
+        <td>{{ "Активна" if account.is_active else "Заблокирована" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

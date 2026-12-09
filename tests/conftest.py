@@ -36,7 +36,7 @@ def database(monkeypatch):
     engine = build_engine(url)
     from sqlalchemy import text
     with engine.begin() as connection:
-        connection.execute(text("TRUNCATE refresh_sessions, audit_logs, students, users"))
+        connection.execute(text("TRUNCATE refresh_sessions, audit_logs, students, teachers, users"))
     yield engine
     engine.dispose()
 

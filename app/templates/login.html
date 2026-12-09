@@ -4,6 +4,9 @@
 <section class="card login-card">
   <h1>Вход в систему</h1>
   <p class="muted">Введите учётные данные, выданные администратором.</p>
+  {% if request.query_params.get("password_changed") == "1" %}
+  <div class="alert success" role="status">Пароль изменён. Войдите с новым паролем.</div>
+  {% endif %}
   {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
   <form method="post" action="/login" class="form">
     <label for="login">Логин</label>
@@ -13,5 +16,6 @@
     <input id="password" name="password" type="password" autocomplete="current-password" required>
     <button type="submit" class="primary">Войти</button>
   </form>
+  <p><a href="/password-reset">У меня есть временный пароль</a></p>
 </section>
 {% endblock %}

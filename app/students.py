@@ -12,13 +12,18 @@ from sqlalchemy.orm import Session
 from starlette.datastructures import FormData
 
 from app.db.models import AuditLog, Student, User
-from app.security import get_db, hash_password, require_roles
+from app.security import (
+    BCRYPT_LENGTH_MESSAGE,
+    LOGIN_ERROR,
+    LOGIN_RE,
+    get_db,
+    hash_password,
+    require_roles,
+    valid_new_password,
+)
 from app.templating import templates
 
 router = APIRouter()
-
-LOGIN_RE = re.compile(r"^[A-Za-z0-9._-]{3,128}$")
-
 
 def _values(form) -> dict[str, str]:
     return {
@@ -61,10 +66,9 @@ def validate(values: dict[str, str], *, with_account: bool = True) -> dict[str, 
 
     if with_account:
         if not LOGIN_RE.fullmatch(values["login"]):
-            errors["login"] = ("Логин: от 3 до 128 символов, латинские буквы, цифры, "
-                               "точка, дефис или подчёркивание.")
-        if not 8 <= len(values["password"]) <= 128:
-            errors["password"] = "Пароль: от 8 до 128 символов."
+            errors["login"] = LOGIN_ERROR
+        if not valid_new_password(values["password"]):
+            errors["password"] = BCRYPT_LENGTH_MESSAGE
     return errors
 
 
@@ -86,11 +90,16 @@ def students_list(request: Request, user: User = Depends(require_roles(
 
 
 @router.get("/students/new")
-def student_form(request: Request, user: User = Depends(require_roles("administrator"))):
+def student_form(request: Request, account: UUID | None = None,
+                 user: User = Depends(require_roles("administrator")), db: Session = Depends(get_db)):
+    existing = db.get(User, account) if account is not None else None
+    if account is not None and not _available_student_account(db, existing):
+        raise HTTPException(status_code=404)
     return templates.TemplateResponse(request, "students/new.html", {
         "current_user": user,
         "values": {},
         "errors": {},
+        "account": existing,
     })
 
 
@@ -98,9 +107,21 @@ def student_form(request: Request, user: User = Depends(require_roles("administr
 async def student_create(request: Request,
                          user: User = Depends(require_roles("administrator")),
                          db: Session = Depends(get_db)):
-    values = _values(await request.form())
-    errors = validate(values)
-    if not errors:
+    form = await request.form()
+    values = _values(form)
+    account_id = form.get("account_id")
+    existing = None
+    if account_id:
+        try:
+            existing = db.get(User, UUID(str(account_id)), with_for_update=True)
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Проверьте выбранную учётную запись.") from None
+        if not _available_student_account(db, existing):
+            raise HTTPException(status_code=409, detail=(
+                "Учётная запись уже связана с профилем или её роль изменилась. Выберите другую запись."
+            ))
+    errors = validate(values, with_account=existing is None)
+    if not errors and existing is None:
         login_taken = db.scalar(select(User.id).where(User.login == values["login"]))
         if login_taken is not None:
             errors["login"] = "Логин уже занят."
@@ -110,15 +131,18 @@ async def student_create(request: Request,
             "current_user": user,
             "values": values,
             "errors": errors,
+            "account": existing,
         }, status_code=400)
 
     try:
         with db.begin_nested():
-            account = User(login=values["login"],
-                           password_hash=hash_password(values["password"]),
-                           role="student")
-            db.add(account)
-            db.flush()
+            account = existing
+            if account is None:
+                account = User(login=values["login"],
+                               password_hash=hash_password(values["password"]),
+                               role="student")
+                db.add(account)
+                db.flush()
             student = Student(
                 user_id=account.id,
                 last_name=values["last_name"],
@@ -134,7 +158,9 @@ async def student_create(request: Request,
                             object_type="student", object_id=student.id,
                             result="success"))
             db.flush()
-    except IntegrityError:
+    except IntegrityError as error:
+        if getattr(getattr(error.orig, "diag", None), "constraint_name", None) != "uq_users_login":
+            raise
         values["password"] = ""
         return templates.TemplateResponse(request, "students/new.html", {
             "current_user": user,
@@ -143,6 +169,13 @@ async def student_create(request: Request,
         }, status_code=400)
 
     return RedirectResponse("/students?created=1", status_code=303)
+
+
+def _available_student_account(db: Session, account: User | None) -> bool:
+    return (
+        account is not None and account.role == "student"
+        and db.scalar(select(Student.id).where(Student.user_id == account.id)) is None
+    )
 
 
 def _edit_context(user: User, student: Student) -> dict[str, object]:

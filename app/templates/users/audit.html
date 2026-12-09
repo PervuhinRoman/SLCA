@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Журнал аудита — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Журнал аудита</h1></div>
+{% if rows %}
+<div class="table-scroll">
+  <table class="table">
+    <thead><tr><th>Время</th><th>Пользователь</th><th>Операция</th><th>Объект</th><th>Результат</th></tr></thead>
+    <tbody>
+      {% for entry, login in rows %}
+      <tr>
+        <td>{{ entry.occurred_at.strftime("%Y-%m-%d %H:%M:%S %z") }}</td>
+        <td>{{ login }}</td>
+        <td>{{ entry.operation }}</td>
+        <td>{{ entry.object_type }} · {{ entry.object_id }}</td>
+        <td>{{ "Успех" if entry.result == "success" else "Ошибка" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="empty">На этой странице нет записей.</p>
+{% endif %}
+{% if page > 1 or has_next %}
+<nav class="actions" aria-label="Страницы журнала">
+  {% if page > 1 %}<a class="button" href="/audit?page={{ page - 1 }}">Назад</a>{% endif %}
+  {% if has_next %}<a class="button" href="/audit?page={{ page + 1 }}">Вперёд</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

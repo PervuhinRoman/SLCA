@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Новый пользователь — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Новый пользователь</h1>
+  <a class="button" href="/users">К списку</a>
+</div>
+<form class="card form" method="post" action="/users/new">
+  {% if errors %}
+  <div class="alert" role="alert">Учётная запись не создана. Исправьте отмеченные поля.</div>
+  {% endif %}
+  <label for="login">Логин</label>
+  <input id="login" name="login" value="{{ login|default('') }}" required minlength="3" maxlength="128"
+         autocomplete="off">
+  <p class="hint">Латинские буквы, цифры, точка, дефис или подчёркивание.</p>
+  {% if errors and errors.login %}<p class="field-error">{{ errors.login }}</p>{% endif %}
+  <label for="role">Роль</label>
+  <select id="role" name="role" required>
+    <option value="">Выберите роль</option>
+    {% for value, label in role_labels.items() %}
+    <option value="{{ value }}" {% if role == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <label for="password">Пароль</label>
+  <input id="password" name="password" type="password" required minlength="8" maxlength="72"
+         autocomplete="new-password">
+  <p class="hint">От 8 символов, до 72 байт в UTF-8. Передайте пароль пользователю лично.</p>
+  {% if errors and errors.password %}<p class="field-error">{{ errors.password }}</p>{% endif %}
+  <div class="actions"><button type="submit" class="primary">Создать пользователя</button></div>
+</form>
+{% endblock %}

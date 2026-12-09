@@ -17,11 +17,11 @@
 
 ## Functional requirements
 
-| ID | Кратко | Implementation | Tests | План PR (не реализация) |
-|---|---|---|---|---|
+| ID | Кратко | Implementation | Tests |
+|---|---|---|---|
 | FR-01 | Просмотр списка студентов | `app/students.py`: администратор/преподаватель видят всех, студент — только себя | `test_students.py` (роли, своя запись) |
-| FR-02 | Добавление студента | `app/students.py`: форма, валидация, User+Student+AuditLog в одной транзакции | `test_students.py` (успех, неполные поля, дубль логина) |
-| FR-03 | Изменение студента | Рабочая ветка ЛР5, `app/students.py`. Администратор меняет сведения через форму. Устаревшая форма получает HTTP 409 и актуальные данные. | `test_students.py` (сохранение, валидация, права, конфликт и повторное сохранение). Ожидается проверка на STAGE. |
+| FR-02 | Добавление студента | `app/students.py`: формы с новой учётной записью или с существующей непривязанной | `test_students.py` (успех, неполные поля, дубль логина), `test_users.py` (привязка 1:1) |
+| FR-03 | Изменение студента | `app/students.py`: изменение через форму, HTTP 409 с актуальными данными при конфликте | `test_students.py` (сохранение, валидация, права, конфликт, повторное сохранение); ЛР5 проверена на STAGE |
 | FR-04 | Подсчёт студентов по форме обучения | TBD | TBD |
 | FR-05 | Просмотр учебного плана | TBD | TBD |
 | FR-06 | Добавление/изменение учебного плана | TBD | TBD |
@@ -30,9 +30,12 @@
 | FR-09 | Добавление оценки | TBD | TBD |
 | FR-10 | Изменение оценки | TBD | TBD |
 | FR-11 | Вход по логину/паролю + JWT | `app/auth.py`, `app/security.py`: access/refresh в HttpOnly-cookie | `test_students.py` (успех, неверный пароль, блокировка) |
-| FR-12 | Refresh/logout | `app/auth.py`: ротация refresh, отзыв при выходе | `test_students.py` (ротация, отзыв) |
-| FR-13 | RBAC | `require_roles`; администратор/преподаватель/студент для студентов | `test_students.py` (403 для student/teacher) |
-| FR-14 | Управление пользователями | TBD (создание учётной записи вместе со студентом — часть APP-03) | TBD |
+| FR-12 | Refresh/logout | `app/auth.py`: ротация refresh, отзыв при выходе | `test_students.py` (выдача access, ротация, отказ по отозванному refresh после ротации и выхода) |
+| FR-13 | RBAC | `require_roles` для студентов, пользователей и аудита; общая матрица ещё частичная | `test_students.py`, `test_users.py` (403 для student/teacher) |
+| FR-14 | Управление пользователями | `app/users.py`, `app/auth.py`: создание, вход, смена роли, блокировка и сброс | `test_users.py`: создание Teacher, вход, смена прав в текущей сессии, отзыв сессий, однократный сброс, отказ другим ролям, аудит |
+
+ЛР7: локально подтверждены **6 из 14 FR (42,9%)** — FR-01, FR-02, FR-03,
+FR-11, FR-12, FR-14. Частичный FR-13 в расчёт не входит.
 
 ## Security requirements
 
@@ -43,17 +46,17 @@
 | SEC-03 | Секреты вне репозитория | `.env.example`, `.gitignore`; пароли в `.env` на ВМ | проверка Git, evidence |
 | SEC-04 | Валидация + ORM/parameterized queries | формы и ORM; ограничения БД | `test_database.py`, `test_students.py` |
 | SEC-05 | Безопасное журналирование ошибок | `app/logging.py`, обработчики ошибок; журнал входа | `test_foundation.py` |
-| SEC-06 | Backup перед изменением схемы | `docs/APP01_DATABASE.md`; схема APP-02/03 не менялась | evidence APP-01 |
-| SEC-07 | JWT access/refresh | `app/security.py`: HS256, TTL, refresh в БД | `test_students.py` |
-| SEC-08 | Hash passwords | bcrypt через passlib | `test_students.py`: хеш не равен паролю |
-| SEC-09 | RBAC enforcement | `require_roles` для маршрутов студентов | `test_students.py` (403) |
-| SEC-10 | Audit log | `student.create` и `student.update` сохраняются в одной транзакции с изменением данных | `test_students.py` проверяет запись об изменении и отсутствие записи при конфликте. Evidence создания в `11-audit.txt`. |
+| SEC-06 | Backup перед изменением схемы | `docs/APP01_DATABASE.md`; backup перед развёртыванием `0002` в инструкции ЛР7 | evidence APP-01; backup на стенде для `0002` ожидается |
+| SEC-07 | JWT access/refresh | `app/security.py`: HS256, TTL, refresh в БД, отзыв сессий при блокировке и сбросе | `test_students.py`, `test_users.py` |
+| SEC-08 | Hash passwords | bcrypt через passlib для постоянных и временных паролей | `test_students.py`, `test_users.py` |
+| SEC-09 | RBAC enforcement | `require_roles` для маршрутов студентов и административных страниц | `test_students.py`, `test_users.py` (403) |
+| SEC-10 | Audit log | Изменения студентов и учётных записей сохраняются в одной транзакции с записью аудита. Журнал читает администратор. | `test_students.py`, `test_users.py` |
 
 ## Data requirements
 
 | ID | Кратко | Implementation | Tests |
 |---|---|---|---|
-| DATA-01 | PK/FK | Миграция `0001`, User/Student/AuditLog/RefreshSession | `test_database.py`; остальные сущности позже |
+| DATA-01, INF-01 (частично) | PK/FK, профили | Миграции `0001` и `0002`, User/Student/Teacher/AuditLog/RefreshSession | `test_database.py`, `test_users.py`; остальные сущности позже |
 | DATA-02 | Grade только для существующих Student/Discipline | TBD | TBD |
 | DATA-03 | Ссылочная целостность | FK RESTRICT, уникальная User–Student 1:1 | `test_database.py`: отсутствующий User, запрет удаления/дубликатов |
 | DATA-04 | Persistence после рестарта | Compose-том `studentledger_pgdata`; entrypoint с миграциями | `04`–`08`, `12` evidence: данные после `down/up` и перезагрузки ВМ |
@@ -80,7 +83,7 @@ TBD обозначает оставшуюся работу; подтверждё
 | SYS-05, EVOL-01, все G и AC-01–09 | APP-10 и реальные подтверждения инфраструктуры; план не закрывает приёмку |
 | SEC-02, DATA-04, SYS-01/04, SW-05 | Отдельные работы ЛР3; проверка приложения APP-03/10 |
 | SW-03/09, HW-01 | Отдельные работы ЛР2–5; SW-09 обновлён по ADR-009, dev/prod опубликованы, защита и pipeline ожидаются |
-| ЛР7: минимум 40% функционала | После APP-05: тесты FR-01/02/03/11/12/14 — 6 из 14; не процент строк |
+| ЛР7: демонстрация тестов | Прогоны в TeamCity и отчёт по [инструкции](LR7_RUNBOOK.md) |
 
 FR-13 полностью проверяется только после реализации ограничений журнала
 для преподавателя и студента в APP-09. APP-08/09 дают два реальных изменения
