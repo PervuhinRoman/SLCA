@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ account.login }} — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ account.login }}</h1>
+    <p class="muted">{{ role_labels[account.role] }} · {{ "Активна" if account.is_active else "Заблокирована" }}</p>
+  </div>
+  <a class="button" href="/users">К списку</a>
+</div>
+
+{% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+{% if account.password_reset_pending %}
+<p>Пользователь ещё не заменил временный пароль.</p>
+{% endif %}
+{% if student_id %}
+<p><a href="/students/{{ student_id }}/edit">Открыть профиль студента</a></p>
+{% elif account.role == "student" %}
+<p><a class="button" href="/students/new?account={{ account.id }}">Создать профиль студента</a></p>
+{% endif %}
+
+{% if account.id != current_user.id %}
+<h2>Роль</h2>
+<form class="card form" method="post" action="/users/{{ account.id }}/role">
+  <label for="role">Роль пользователя</label>
+  <select id="role" name="role" required>
+    {% for value, label in role_labels.items() %}
+    <option value="{{ value }}" {% if account.role == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <div class="actions"><button type="submit" class="primary">Сохранить роль</button></div>
+</form>
+
+<h2>Доступ</h2>
+<form class="card" method="post" action="/users/{{ account.id }}/status">
+  {% if account.is_active %}
+  <button type="submit" class="button" name="status" value="blocked">Заблокировать</button>
+  {% else %}
+  <button type="submit" class="button" name="status" value="active">Разблокировать</button>
+  {% endif %}
+</form>
+
+<h2>Сброс пароля</h2>
+<form class="card form" method="post" action="/users/{{ account.id }}/password-reset">
+  <label for="temporary_password">Временный пароль</label>
+  <input id="temporary_password" name="temporary_password" type="password"
+         required minlength="8" maxlength="72" autocomplete="new-password">
+  <p class="hint">От 8 символов, до 72 байт в UTF-8. Передайте пароль пользователю лично.</p>
+  <div class="actions"><button type="submit" class="primary">Начать сброс</button></div>
+</form>
+{% endif %}
+{% endblock %}

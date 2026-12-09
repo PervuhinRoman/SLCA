@@ -34,7 +34,7 @@ body {
 .brand strong { font-size: 18px; letter-spacing: 0.3px; }
 .brand span { font-size: 12px; opacity: 0.75; }
 
-.mainnav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+.mainnav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; font-size: 14px; }
 .mainnav a { color: #dfe8f6; text-decoration: none; }
 .mainnav a:hover { color: #fff; text-decoration: underline; }
 .who { color: #aebdd4; }
@@ -79,11 +79,10 @@ h2 { font-size: 18px; margin: 22px 0 10px; }
 .alert { border: 1px solid #e3b4b0; background: #fdf1f0; color: var(--danger); padding: 11px 14px; border-radius: 8px; margin: 12px 0; }
 .alert.success { border-color: #b7d8c2; background: #eef7f1; color: var(--success); }
 
+.table-scroll { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .table th, .table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
 .table th { background: #eef2f8; font-weight: 600; }
 .table tr:last-child td { border-bottom: 0; }
 
 .empty { color: var(--muted); background: #fff; border: 1px dashed var(--line); padding: 26px; text-align: center; border-radius: 10px; }
-
-.footer { text-align: center; color: var(--muted); font-size: 12px; padding: 28px 0; }

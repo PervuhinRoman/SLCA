@@ -1,4 +1,4 @@
-"""StudentLedger web application: authentication, students and health."""
+"""StudentLedger web application."""
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -15,6 +15,7 @@ from app.logging import configure_logging, log_failure, logger
 from app.security import Forbidden, NotAuthenticated
 from app.students import router as students_router
 from app.templating import BASE_DIR, templates
+from app.users import router as users_router
 
 
 @asynccontextmanager
@@ -33,6 +34,7 @@ app = FastAPI(title="StudentLedger", docs_url=None, redoc_url=None,
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 app.include_router(auth_router)
 app.include_router(students_router)
+app.include_router(users_router)
 
 
 @app.exception_handler(NotAuthenticated)

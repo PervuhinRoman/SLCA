@@ -78,6 +78,8 @@ def test_login_sets_cookies_and_logout_revokes_refresh(client, database):
             RefreshSession.token_digest == token_digest(refresh)))
         assert row.revoked_at is not None
     assert client.get("/students", follow_redirects=False).status_code == 303
+    rejected = client.post("/refresh", headers={"Cookie": f"refresh_token={refresh}"}, follow_redirects=False)
+    assert rejected.headers["location"] == "/login"
 
 
 def test_wrong_password_is_rejected_without_cookies(client, database):
@@ -197,12 +199,15 @@ def test_refresh_rotates_token(client, database):
     assert response.status_code == 303
     new_refresh = client.cookies.get("refresh_token")
     assert new_refresh and new_refresh != old_refresh
+    assert any(value.startswith("access_token=") for value in response.headers.get_list("set-cookie"))
 
     with transaction(database) as session:
         old_row = session.scalar(select(RefreshSession).where(
             RefreshSession.token_digest == token_digest(old_refresh)))
         assert old_row.revoked_at is not None
     assert client.get("/students").status_code == 200
+    rejected = client.post("/refresh", headers={"Cookie": f"refresh_token={old_refresh}"}, follow_redirects=False)
+    assert rejected.headers["location"] == "/login"
 
 
 def _student_id(database, last_name):

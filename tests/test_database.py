@@ -3,11 +3,11 @@ from uuid import uuid4
 
 import pytest
 from alembic.config import Config
-from sqlalchemy import func, inspect, select
+from sqlalchemy import func, inspect, select, text
 from sqlalchemy.exc import DataError, IntegrityError
 
 from alembic import command
-from app.db.models import AuditLog, RefreshSession, Student, User
+from app.db.models import AuditLog, RefreshSession, Student, Teacher, User
 from app.db.session import transaction
 
 pytestmark = pytest.mark.integration
@@ -24,11 +24,37 @@ def student(user_id):
 
 def test_schema_matches_models_and_roundtrip(database):
     command.check(Config("alembic.ini"))
-    assert set(inspect(database).get_table_names()) == {"users", "students", "audit_logs", "refresh_sessions", "alembic_version"}
+    assert set(inspect(database).get_table_names()) == {
+        "users", "students", "teachers", "audit_logs", "refresh_sessions", "alembic_version",
+    }
     command.downgrade(Config("alembic.ini"), "base")
     assert inspect(database).get_table_names() == ["alembic_version"]
     command.upgrade(Config("alembic.ini"), "head")
     command.check(Config("alembic.ini"))
+
+
+def test_app05_upgrade_preserves_legacy_accounts_and_backfills_teachers(database):
+    config = Config("alembic.ini")
+    teacher_id, student_id = uuid4(), uuid4()
+    command.downgrade(config, "0001")
+    try:
+        with database.begin() as connection:
+            connection.execute(text(
+                "INSERT INTO users (id, login, password_hash, role) VALUES (:id, :login, 'fixture-hash', :role)"
+            ), [
+                {"id": teacher_id, "login": "legacy_teacher", "role": "teacher"},
+                {"id": student_id, "login": "legacy_student", "role": "student"},
+            ])
+    finally:
+        command.upgrade(config, "head")
+
+    with transaction(database) as session:
+        assert session.scalars(select(Teacher.user_id)).all() == [teacher_id]
+        for account_id in (teacher_id, student_id):
+            account = session.get(User, account_id)
+            assert account.password_hash == "fixture-hash"
+            assert account.auth_version == 0
+            assert account.is_active and not account.password_reset_pending
 
 
 def test_committed_data_survives_new_connection(database):
