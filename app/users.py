@@ -92,7 +92,6 @@ def user_role(account_id: UUID, request: Request, role: Role = Form(),
     if account.role != role:
         if account.id == actor.id:
             return _detail(request, db, actor, account, "Попросите другого администратора изменить вашу роль.")
-        account.role = role
         _ensure_teacher_profile(db, account)
         _audit(db, actor, account, "user.role_change")
     return _account_redirect(account)
