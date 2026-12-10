@@ -23,9 +23,9 @@
 | FR-02 | Добавление студента | `app/students.py`: формы с новой учётной записью или с существующей непривязанной | `test_students.py` (успех, неполные поля, дубль логина), `test_users.py` (привязка 1:1) |
 | FR-03 | Изменение студента | `app/students.py`: изменение через форму, HTTP 409 с актуальными данными при конфликте | `test_students.py` (сохранение, валидация, права, конфликт, повторное сохранение); ЛР5 проверена на STAGE |
 | FR-04 | Подсчёт студентов по форме обучения | `/students/count` для администратора и преподавателя; подсчёт записей по форме в PostgreSQL | `test_students.py` и STAGE после сборки dev № 23: контрольный SQL, 0 при отсутствии записей, HTTP 403 для студента |
-| FR-05 | Просмотр учебного плана | TBD | TBD |
-| FR-06 | Добавление/изменение учебного плана | TBD | TBD |
-| FR-07 | Часы и форма отчётности дисциплины | TBD | TBD |
+| FR-05 | Просмотр учебного плана | `/curriculum` для администратора, преподавателя и студента | `test_curriculum.py`: отображение плана и читательские роли |
+| FR-06 | Добавление/изменение учебного плана | Формы администратора с серверной валидацией и аудитом | `test_curriculum.py`: сохранение, права, ошибки полей и FK |
+| FR-07 | Часы и форма отчётности дисциплины | Фильтр по дисциплине выводит все элементы с соответствующими значениями | `test_curriculum.py`: два элемента одной дисциплины, разные часы и формы отчётности |
 | FR-08 | Просмотр журнала успеваемости | TBD | TBD |
 | FR-09 | Добавление оценки | TBD | TBD |
 | FR-10 | Изменение оценки | TBD | TBD |
@@ -49,14 +49,14 @@ FR-11, FR-12, FR-14. Частичный FR-13 в расчёт не входит.
 | SEC-06 | Backup перед изменением схемы | `docs/APP01_DATABASE.md`; backup перед развёртыванием `0002` в инструкции ЛР7 | evidence APP-01; backup на стенде для `0002` ожидается |
 | SEC-07 | JWT access/refresh | `app/security.py`: HS256, TTL, refresh в БД, отзыв сессий при блокировке и сбросе | `test_students.py`, `test_users.py` |
 | SEC-08 | Hash passwords | bcrypt через passlib для постоянных и временных паролей | `test_students.py`, `test_users.py` |
-| SEC-09 | RBAC enforcement | `require_roles` для списка и подсчёта студентов, а также административных страниц | `test_students.py`, `test_users.py`; для подсчёта HTTP 403 при запросе от студента |
-| SEC-10 | Audit log | Изменения студентов и учётных записей сохраняются в одной транзакции с записью аудита. Журнал читает администратор. | `test_students.py`, `test_users.py` |
+| SEC-09 | RBAC enforcement | `require_roles` для студентов, учебных планов и административных страниц | `test_students.py`, `test_users.py`, `test_curriculum.py` |
+| SEC-10 | Audit log | Изменения студентов, учётных записей, дисциплин и учебных планов сохраняются в одной транзакции с аудиторской записью. Журнал читает администратор. | `test_students.py`, `test_users.py`, `test_curriculum.py` |
 
 ## Data requirements
 
 | ID | Кратко | Implementation | Tests |
 |---|---|---|---|
-| DATA-01, INF-01 (частично) | PK/FK, профили | Миграции `0001` и `0002`, User/Student/Teacher/AuditLog/RefreshSession; выгрузка в `db/schema/studentledger.sql` | `test_database.py`, `test_users.py`, локальное восстановление схемы; остальные сущности позже |
+| DATA-01, INF-01 (частично) | PK/FK и справочники | Миграции `0001`–`0003`; добавлены Discipline и CurriculumItem; выгрузка в `db/schema/studentledger.sql` | `test_database.py`, `test_users.py`, `test_curriculum.py`; `alembic check` |
 | DATA-02 | Grade только для существующих Student/Discipline | TBD | TBD |
 | DATA-03 | Ссылочная целостность | FK RESTRICT, уникальная User–Student 1:1 | `test_database.py`: отсутствующий User, запрет удаления/дубликатов |
 | DATA-04 | Persistence после рестарта | Compose-том `studentledger_pgdata`; entrypoint с миграциями | `04`–`08`, `12` evidence: данные после `down/up` и перезагрузки ВМ |

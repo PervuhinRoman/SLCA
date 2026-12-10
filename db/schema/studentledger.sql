@@ -47,6 +47,35 @@ CREATE TABLE public.audit_logs (
 
 
 --
+-- Name: curriculum_items; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.curriculum_items (
+    id uuid NOT NULL,
+    discipline_id uuid NOT NULL,
+    specialty character varying(128) NOT NULL,
+    semester integer NOT NULL,
+    hours integer NOT NULL,
+    reporting_form character varying(64) NOT NULL,
+    CONSTRAINT ck_curriculum_items_hours_positive CHECK ((hours > 0)),
+    CONSTRAINT ck_curriculum_items_reporting_form_not_blank CHECK ((length(TRIM(BOTH FROM reporting_form)) > 0)),
+    CONSTRAINT ck_curriculum_items_semester_positive CHECK ((semester > 0)),
+    CONSTRAINT ck_curriculum_items_specialty_not_blank CHECK ((length(TRIM(BOTH FROM specialty)) > 0))
+);
+
+
+--
+-- Name: disciplines; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.disciplines (
+    id uuid NOT NULL,
+    name character varying(128) NOT NULL,
+    CONSTRAINT ck_disciplines_name_not_blank CHECK ((length(TRIM(BOTH FROM name)) > 0))
+);
+
+
+--
 -- Name: refresh_sessions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -126,6 +155,22 @@ ALTER TABLE ONLY public.audit_logs
 
 
 --
+-- Name: curriculum_items pk_curriculum_items; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.curriculum_items
+    ADD CONSTRAINT pk_curriculum_items PRIMARY KEY (id);
+
+
+--
+-- Name: disciplines pk_disciplines; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.disciplines
+    ADD CONSTRAINT pk_disciplines PRIMARY KEY (id);
+
+
+--
 -- Name: refresh_sessions pk_refresh_sessions; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -155,6 +200,14 @@ ALTER TABLE ONLY public.teachers
 
 ALTER TABLE ONLY public.users
     ADD CONSTRAINT pk_users PRIMARY KEY (id);
+
+
+--
+-- Name: disciplines uq_disciplines_name; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.disciplines
+    ADD CONSTRAINT uq_disciplines_name UNIQUE (name);
 
 
 --
@@ -189,6 +242,13 @@ CREATE INDEX ix_audit_logs_user_id ON public.audit_logs USING btree (user_id);
 
 
 --
+-- Name: ix_curriculum_items_discipline_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_curriculum_items_discipline_id ON public.curriculum_items USING btree (discipline_id);
+
+
+--
 -- Name: ix_refresh_sessions_expires_at; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -208,6 +268,14 @@ CREATE INDEX ix_refresh_sessions_user_id ON public.refresh_sessions USING btree 
 
 ALTER TABLE ONLY public.audit_logs
     ADD CONSTRAINT fk_audit_logs_user_id_users FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: curriculum_items fk_curriculum_items_discipline_id_disciplines; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.curriculum_items
+    ADD CONSTRAINT fk_curriculum_items_discipline_id_disciplines FOREIGN KEY (discipline_id) REFERENCES public.disciplines(id) ON DELETE RESTRICT;
 
 
 --

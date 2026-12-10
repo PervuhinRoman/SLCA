@@ -54,6 +54,33 @@ class Student(Base):
     group_name: Mapped[str] = mapped_column(String(64))
 
 
+class Discipline(Base):
+    __tablename__ = "disciplines"
+    __table_args__ = (
+        CheckConstraint("length(trim(name)) > 0", name="name_not_blank"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    name: Mapped[str] = mapped_column(String(128), unique=True)
+
+
+class CurriculumItem(Base):
+    __tablename__ = "curriculum_items"
+    __table_args__ = (
+        CheckConstraint("length(trim(specialty)) > 0", name="specialty_not_blank"),
+        CheckConstraint("semester > 0", name="semester_positive"),
+        CheckConstraint("hours > 0", name="hours_positive"),
+        CheckConstraint("length(trim(reporting_form)) > 0", name="reporting_form_not_blank"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    discipline_id: Mapped[UUID] = mapped_column(ForeignKey("disciplines.id", ondelete="RESTRICT"), index=True)
+    specialty: Mapped[str] = mapped_column(String(128))
+    semester: Mapped[int] = mapped_column(Integer)
+    hours: Mapped[int] = mapped_column(Integer)
+    reporting_form: Mapped[str] = mapped_column(String(64))
+
+
 class AuditLog(Base):
     __tablename__ = "audit_logs"
     __table_args__ = (
