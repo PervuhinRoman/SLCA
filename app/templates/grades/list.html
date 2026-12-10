@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Журнал успеваемости — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Журнал успеваемости</h1>
+  {% if current_user.role != "student" %}
+  <a class="button primary" href="/grades/new">Добавить оценку</a>
+  {% endif %}
+</div>
+{% if saved %}<p role="status">Оценка сохранена.</p>{% endif %}
+{% if rows %}
+<div class="table-scroll">
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Студент</th>
+      <th scope="col">Дисциплина</th>
+      <th scope="col">Учебный год</th>
+      <th scope="col">Семестр</th>
+      <th scope="col">Оценка</th>
+      {% if current_user.role != "student" %}<th scope="col">Действия</th>{% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for grade, student, discipline in rows %}
+    <tr>
+      <td>{{ student.last_name }} {{ student.first_name }}{% if student.patronymic %} {{ student.patronymic }}{% endif %}</td>
+      <td>{{ discipline.name }}</td>
+      <td>{{ "%04d/%04d"|format(grade.academic_year, grade.academic_year + 1) }}</td>
+      <td>{{ grade.semester }}</td>
+      <td>{{ grade.value }}</td>
+      {% if current_user.role != "student" %}
+      <td><a class="button" href="/grades/{{ grade.id }}/edit">Изменить</a></td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">На этой странице нет оценок.</p>
+{% endif %}
+{% if page > 1 or has_next %}
+<nav class="actions" aria-label="Страницы журнала">
+  {% if page > 1 %}<a class="button" href="/grades?page={{ page - 1 }}">Назад</a>{% endif %}
+  <span>Страница {{ page }}</span>
+  {% if has_next %}<a class="button" href="/grades?page={{ page + 1 }}">Далее</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

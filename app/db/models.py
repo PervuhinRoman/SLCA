@@ -2,7 +2,18 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Integer, MetaData, String, Uuid, func
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Integer,
+    MetaData,
+    String,
+    UniqueConstraint,
+    Uuid,
+    func,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -52,6 +63,60 @@ class Student(Base):
     admission_year: Mapped[int] = mapped_column(Integer)
     education_form: Mapped[str] = mapped_column(String(64))
     group_name: Mapped[str] = mapped_column(String(64))
+
+
+class Discipline(Base):
+    __tablename__ = "disciplines"
+    __table_args__ = (
+        CheckConstraint("length(trim(name)) > 0", name="name_not_blank"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    name: Mapped[str] = mapped_column(String(128), unique=True)
+
+
+class TeachingAssignment(Base):
+    __tablename__ = "teaching_assignments"
+    __table_args__ = (
+        UniqueConstraint("teacher_id", "discipline_id", name="uq_teaching_assignments_teacher_discipline"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    teacher_id: Mapped[UUID] = mapped_column(ForeignKey("teachers.user_id", ondelete="RESTRICT"))
+    discipline_id: Mapped[UUID] = mapped_column(ForeignKey("disciplines.id", ondelete="RESTRICT"), index=True)
+
+
+class CurriculumItem(Base):
+    __tablename__ = "curriculum_items"
+    __table_args__ = (
+        CheckConstraint("length(trim(specialty)) > 0", name="specialty_not_blank"),
+        CheckConstraint("semester > 0", name="semester_positive"),
+        CheckConstraint("hours > 0", name="hours_positive"),
+        CheckConstraint("length(trim(reporting_form)) > 0", name="reporting_form_not_blank"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    discipline_id: Mapped[UUID] = mapped_column(ForeignKey("disciplines.id", ondelete="RESTRICT"), index=True)
+    specialty: Mapped[str] = mapped_column(String(128))
+    semester: Mapped[int] = mapped_column(Integer)
+    hours: Mapped[int] = mapped_column(Integer)
+    reporting_form: Mapped[str] = mapped_column(String(64))
+
+
+class Grade(Base):
+    __tablename__ = "grades"
+    __table_args__ = (
+        CheckConstraint("academic_year BETWEEN 1 AND 9998", name="academic_year"),
+        CheckConstraint("semester IN (1, 2)", name="semester"),
+        CheckConstraint("value BETWEEN 2 AND 5", name="value"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    student_id: Mapped[UUID] = mapped_column(ForeignKey("students.id", ondelete="RESTRICT"), index=True)
+    discipline_id: Mapped[UUID] = mapped_column(ForeignKey("disciplines.id", ondelete="RESTRICT"), index=True)
+    academic_year: Mapped[int] = mapped_column(Integer)
+    semester: Mapped[int] = mapped_column(Integer)
+    value: Mapped[int] = mapped_column(Integer)
 
 
 class AuditLog(Base):

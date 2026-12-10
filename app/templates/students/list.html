@@ -21,6 +21,10 @@
 <div class="alert success" role="status">Изменения сохранены и записаны в журнал аудита.</div>
 {% endif %}
 
+{% if current_user.role in ("administrator", "teacher") %}
+<p><a class="button" href="/students/count">Подсчёт студентов</a></p>
+{% endif %}
+
 {% if students %}
 <table class="table">
   <thead>

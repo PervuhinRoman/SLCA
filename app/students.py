@@ -1,4 +1,4 @@
-"""Student list, creation and editing (FR-01–FR-03, SEC-09, SEC-10)."""
+"""Student list, creation, editing and count (FR-01–FR-04, SEC-09, SEC-10)."""
 import json
 import re
 from hashlib import sha256
@@ -6,7 +6,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from starlette.datastructures import FormData
@@ -21,7 +21,7 @@ from app.security import (
     require_roles,
     valid_new_password,
 )
-from app.templating import templates
+from app.templating import EDUCATION_FORMS, templates
 
 router = APIRouter()
 
@@ -57,7 +57,7 @@ def validate(values: dict[str, str], *, with_account: bool = True) -> dict[str, 
     elif not 1900 <= int(year) <= 2100:
         errors["admission_year"] = "Год поступления: от 1900 до 2100."
 
-    if values["education_form"] not in ("очная", "очно-заочная", "заочная"):
+    if values["education_form"] not in EDUCATION_FORMS:
         errors["education_form"] = "Выберите форму обучения из списка."
     if not values["group_name"]:
         errors["group_name"] = "Укажите группу."
@@ -87,6 +87,28 @@ def students_list(request: Request, user: User = Depends(require_roles(
         "created": request.query_params.get("created") == "1",
         "updated": request.query_params.get("updated") == "1",
     })
+
+
+@router.get("/students/count")
+def student_count(
+    request: Request,
+    education_form: str | None = None,
+    user: User = Depends(require_roles("administrator", "teacher")),
+    db: Session = Depends(get_db),
+):
+    counts = dict(db.execute(
+        select(Student.education_form, func.count()).group_by(Student.education_form)
+    ).all())
+    # Keep stored forms selectable, including values from before form validation.
+    forms = (*EDUCATION_FORMS, *sorted(counts.keys() - EDUCATION_FORMS))
+    invalid_form = education_form is not None and education_form not in forms
+    return templates.TemplateResponse(request, "students/count.html", {
+        "current_user": user,
+        "forms": forms,
+        "education_form": education_form,
+        "count": counts.get(education_form, 0) if education_form in forms else None,
+        "invalid_form": invalid_form,
+    }, status_code=400 if invalid_form else 200)
 
 
 @router.get("/students/new")

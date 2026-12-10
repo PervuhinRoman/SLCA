@@ -26,6 +26,7 @@ def test_schema_matches_models_and_roundtrip(database):
     command.check(Config("alembic.ini"))
     assert set(inspect(database).get_table_names()) == {
         "users", "students", "teachers", "audit_logs", "refresh_sessions", "alembic_version",
+        "disciplines", "curriculum_items", "grades", "teaching_assignments",
     }
     command.downgrade(Config("alembic.ini"), "base")
     assert inspect(database).get_table_names() == ["alembic_version"]

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Элемент учебного плана — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ "Изменить элемент плана" if editing else "Добавить элемент плана" }}</h1>
+  <a class="button" href="/curriculum">К учебным планам</a>
+</div>
+
+<form method="post" action="{{ request.url.path }}" class="form card">
+  <label for="discipline-id">Дисциплина</label>
+  <select id="discipline-id" name="discipline_id" required
+    {% if errors.discipline_id %}aria-invalid="true" aria-describedby="discipline-error"{% endif %}>
+    <option value="">Выберите дисциплину</option>
+    {% for discipline in disciplines %}
+    <option value="{{ discipline.id }}"{% if discipline.id|string == values.discipline_id %} selected{% endif %}>{{ discipline.name }}</option>
+    {% endfor %}
+  </select>
+  {% if errors.discipline_id %}<p id="discipline-error" class="field-error" role="alert">{{ errors.discipline_id }}</p>{% endif %}
+
+  {% for field, label, type, limit in (
+    ("specialty", "Специальность", "text", 128),
+    ("semester", "Семестр", "number", 2147483647),
+    ("hours", "Количество часов", "number", 2147483647),
+    ("reporting_form", "Форма отчётности", "text", 64),
+  ) %}
+  <label for="item-{{ field }}">{{ label }}</label>
+  <input id="item-{{ field }}" name="{{ field }}" type="{{ type }}" value="{{ values[field] }}" required
+    {% if type == "number" %}min="1" max="{{ limit }}" step="1"{% else %}maxlength="{{ limit }}"{% endif %}
+    {% if errors[field] %}aria-invalid="true" aria-describedby="error-{{ field }}"{% endif %}>
+  {% if errors[field] %}<p id="error-{{ field }}" class="field-error" role="alert">{{ errors[field] }}</p>{% endif %}
+  {% endfor %}
+
+  <div class="actions"><button type="submit" class="button primary">Сохранить</button></div>
+</form>
+{% endblock %}

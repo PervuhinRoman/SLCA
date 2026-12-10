@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Добавить оценку — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Добавить оценку</h1>
+  <a class="button" href="/grades">К журналу успеваемости</a>
+</div>
+
+<form method="post" action="/grades/new" class="form card">
+  <label for="student_id">Студент</label>
+  <select id="student_id" name="student_id" required
+    {% if errors.student_id %}aria-invalid="true" aria-describedby="error-student_id"{% endif %}>
+    <option value="">Выберите студента</option>
+    {% for student in students %}
+    <option value="{{ student.id }}"{% if student.id|string == values.student_id %} selected{% endif %}>{{ student.last_name }} {{ student.first_name }}{% if student.patronymic %} {{ student.patronymic }}{% endif %} · {{ student.group_name }}</option>
+    {% endfor %}
+  </select>
+  {% if errors.student_id %}<p id="error-student_id" class="field-error" role="alert">{{ errors.student_id }}</p>{% endif %}
+
+  <label for="discipline_id">Дисциплина</label>
+  <select id="discipline_id" name="discipline_id" required
+    {% if errors.discipline_id %}aria-invalid="true" aria-describedby="error-discipline_id"{% endif %}>
+    <option value="">Выберите дисциплину</option>
+    {% for discipline in disciplines %}
+    <option value="{{ discipline.id }}"{% if discipline.id|string == values.discipline_id %} selected{% endif %}>{{ discipline.name }}</option>
+    {% endfor %}
+  </select>
+  {% if errors.discipline_id %}<p id="error-discipline_id" class="field-error" role="alert">{{ errors.discipline_id }}</p>{% endif %}
+
+  <label for="academic_year">Учебный год</label>
+  <input id="academic_year" name="academic_year" type="text" placeholder="2026/2027" maxlength="9"
+    value="{{ values.academic_year }}" required
+    {% if errors.academic_year %}aria-invalid="true" aria-describedby="error-academic_year"{% endif %}>
+  {% if errors.academic_year %}<p id="error-academic_year" class="field-error" role="alert">{{ errors.academic_year }}</p>{% endif %}
+
+  {% for field, label, options in (("semester", "Семестр", semesters), ("value", "Оценка", grades)) %}
+  <label for="{{ field }}">{{ label }}</label>
+  <select id="{{ field }}" name="{{ field }}" required
+    {% if errors[field] %}aria-invalid="true" aria-describedby="error-{{ field }}"{% endif %}>
+    <option value="">Выберите значение</option>
+    {% for option in options %}
+    <option value="{{ option }}"{% if values[field] == option %} selected{% endif %}>{{ option }}</option>
+    {% endfor %}
+  </select>
+  {% if errors[field] %}<p id="error-{{ field }}" class="field-error" role="alert">{{ errors[field] }}</p>{% endif %}
+  {% endfor %}
+
+  <div class="actions"><button type="submit" class="button primary">Сохранить</button></div>
+</form>
+{% endblock %}

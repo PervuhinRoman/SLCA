@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Назначения преподавателей — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Назначения преподавателей</h1></div>
+<form method="post" action="/assignments" class="form card">
+  {% if error %}<p class="field-error" role="alert">{{ error }}</p>{% endif %}
+  <label for="teacher_id">Преподаватель</label>
+  <select id="teacher_id" name="teacher_id" required>
+    <option value="">Выберите преподавателя</option>
+    {% for teacher in teachers %}<option value="{{ teacher.id }}">{{ teacher.login }}</option>{% endfor %}
+  </select>
+  <label for="discipline_id">Дисциплина</label>
+  <select id="discipline_id" name="discipline_id" required>
+    <option value="">Выберите дисциплину</option>
+    {% for discipline in disciplines %}<option value="{{ discipline.id }}">{{ discipline.name }}</option>{% endfor %}
+  </select>
+  <div class="actions"><button type="submit" class="button primary">Назначить</button></div>
+</form>
+{% if assignments %}
+<div class="table-scroll">
+<table class="table">
+  <thead><tr><th scope="col">Преподаватель</th><th scope="col">Дисциплина</th><th scope="col">Действия</th></tr></thead>
+  <tbody>
+    {% for assignment, login, name in assignments %}
+    <tr>
+      <td>{{ login }}</td><td>{{ name }}</td>
+      <td><form method="post" action="/assignments/{{ assignment.id }}/remove">
+        <button type="submit" class="button" aria-label="Снять назначение {{ login }} — {{ name }}">Снять</button>
+      </form></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<p class="empty">Сохранённых назначений пока нет.</p>{% endif %}
+{% endblock %}
