@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Изменить оценку — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Изменить оценку</h1>
+  <a class="button" href="/grades">К журналу успеваемости</a>
+</div>
+<form method="post" action="/grades/{{ grade.id }}/edit" class="form card">
+  <p>{{ student.last_name }} {{ student.first_name }}{% if student.patronymic %} {{ student.patronymic }}{% endif %}</p>
+  <p>{{ discipline.name }}, {{ "%04d/%04d"|format(grade.academic_year, grade.academic_year + 1) }}, семестр {{ grade.semester }}</p>
+  <label for="value">Оценка</label>
+  <select id="value" name="value" required{% if error %} aria-invalid="true" aria-describedby="error-value"{% endif %}>
+    {% for value in grades %}
+    <option value="{{ value }}"{% if value|int == grade.value %} selected{% endif %}>{{ value }}</option>
+    {% endfor %}
+  </select>
+  {% if error %}<p id="error-value" class="field-error" role="alert">{{ error }}</p>{% endif %}
+  <div class="actions"><button type="submit" class="button primary">Сохранить</button></div>
+</form>
+{% endblock %}

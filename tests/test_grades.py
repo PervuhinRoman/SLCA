@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from app.db.models import AuditLog, Discipline, Grade, Student, User
+from app.db.models import AuditLog, Discipline, Grade, Student, Teacher, TeachingAssignment, User
 from app.db.session import transaction
 from app.security import hash_password
 
@@ -21,6 +21,7 @@ def journal(database):
         users = {login: User(login=login, role=role, password_hash=password_hash) for login, role in roles.items()}
         db.add_all(users.values())
         db.flush()
+        db.add(Teacher(user_id=users["teacher-journal"].id))
         own = Student(user_id=users["student-journal"].id, last_name="Учеников", first_name="Первый",
                       admission_year=2026, education_form="очная", group_name="Группа 1")
         other = Student(user_id=users["other-journal"].id, last_name="Проверочный", first_name="Второй",
@@ -61,7 +62,7 @@ def test_admin_saves_and_reads_grade_and_audit(client, database, journal):
         assert (audit.operation, audit.object_type, audit.result) == ("grade.create", "grade", "success")
 
 
-def test_student_reads_only_own_grade_and_teacher_has_no_access(client, database, journal):
+def test_student_reads_only_own_grade_and_unassigned_teacher_sees_no_rows(client, database, journal):
     student_id, other_id, discipline_id = journal
     with transaction(database) as db:
         for owner_id, value in ((student_id, 2), (other_id, 5)):
@@ -79,10 +80,82 @@ def test_student_reads_only_own_grade_and_teacher_has_no_access(client, database
     }).status_code == 403
 
     sign_in(client, "teacher-journal")
-    assert "/grades" not in client.get("/students").text
-    assert client.get("/grades").status_code == 403
-    assert client.get("/grades/new").status_code == 403
-    assert client.post("/grades/new", data=PERIOD).status_code == 403
+    page = client.get("/grades")
+    assert page.status_code == 200 and "Учеников Первый" not in page.text
+    assert client.get("/grades/new").status_code == 200
+    assert client.post("/grades/new", data=PERIOD | {
+        "student_id": str(student_id), "discipline_id": str(discipline_id),
+    }).status_code == 403
+
+
+def test_assignments_control_teacher_read_create_and_edit(client, database, journal):
+    student_id, _, discipline_id = journal
+    with transaction(database) as db:
+        teacher_id = db.scalar(select(User.id).where(User.login == "teacher-journal"))
+        other = Discipline(name="Другая дисциплина")
+        db.add(other)
+        db.flush()
+        other_id = other.id
+        grades = [Grade(student_id=student_id, discipline_id=target, academic_year=2026, semester=2, value=2)
+                  for target in (discipline_id, other_id)]
+        db.add_all(grades)
+        db.flush()
+        own_url, other_url = [f"/grades/{grade.id}/edit" for grade in grades]
+
+    assignment = {"teacher_id": str(teacher_id), "discipline_id": str(discipline_id)}
+    sign_in(client, "admin-journal")
+    assert client.post("/assignments", data=assignment, follow_redirects=False).status_code == 303
+    assert client.post("/assignments", data=assignment).status_code == 400
+    assert client.post(other_url, data={"value": 4}, follow_redirects=False).status_code == 303
+    with transaction(database) as db:
+        assignment_id = db.scalars(select(TeachingAssignment.id)).one()
+    remove_url = f"/assignments/{assignment_id}/remove"
+
+    sign_in(client, "teacher-journal")
+    token = client.cookies.get("access_token")
+    journal_page = client.get("/grades")
+    assert own_url in journal_page.text and other_url not in journal_page.text
+    form_page = client.get("/grades/new")
+    assert str(discipline_id) in form_page.text and str(other_id) not in form_page.text
+    assert client.post("/assignments", data=assignment).status_code == 403
+    assert client.post(remove_url).status_code == 403
+    assert client.post("/grades/new", data=PERIOD | {
+        "student_id": str(student_id), "discipline_id": str(discipline_id),
+    }, follow_redirects=False).status_code == 303
+    assert client.post("/grades/new", data=PERIOD | {
+        "student_id": str(student_id), "discipline_id": str(other_id),
+    }).status_code == 403
+    assert client.get(other_url).status_code == 403
+    assert client.post(other_url, data={"value": 5}).status_code == 403
+    assert client.post(own_url, data={"value": 6}).status_code == 400
+    assert client.post(own_url, data={"value": 3}, follow_redirects=False).status_code == 303
+
+    sign_in(client, "admin-journal")
+    assert client.post(remove_url, follow_redirects=False).status_code == 303
+    client.cookies.clear()
+    client.cookies.set("access_token", token)
+    assert own_url not in client.get("/grades").text
+    assert client.post(own_url, data={"value": 5}).status_code == 403
+
+    sign_in(client, "student-journal")
+    assert client.get(own_url).status_code == 403
+    assert client.post(own_url, data={"value": 5}).status_code == 403
+    with transaction(database) as db:
+        assert db.scalars(select(TeachingAssignment)).first() is None
+        assert sorted(db.scalars(select(Grade.value))) == [3, 4, 5]
+        assert sorted(db.scalars(select(AuditLog.operation))) == [
+            "grade.create", "grade.update", "grade.update", "teaching_assignment.create", "teaching_assignment.remove",
+        ]
+
+
+@pytest.mark.parametrize("unknown", ["teacher_id", "discipline_id"])
+def test_database_rejects_nonexistent_assignment_reference(database, journal, unknown):
+    _, _, discipline_id = journal
+    with transaction(database) as db:
+        teacher_id = db.scalar(select(User.id).where(User.login == "teacher-journal"))
+    columns = {"teacher_id": teacher_id, "discipline_id": discipline_id} | {unknown: uuid4()}
+    with pytest.raises(IntegrityError), transaction(database) as db:
+        db.add(TeachingAssignment(**columns))
 
 
 def test_post_rejects_bad_period_grade_and_relationships(client, database, journal):

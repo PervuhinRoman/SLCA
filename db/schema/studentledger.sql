@@ -138,6 +138,17 @@ CREATE TABLE public.teachers (
 
 
 --
+-- Name: teaching_assignments; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.teaching_assignments (
+    id uuid NOT NULL,
+    teacher_id uuid NOT NULL,
+    discipline_id uuid NOT NULL
+);
+
+
+--
 -- Name: users; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -220,6 +231,14 @@ ALTER TABLE ONLY public.teachers
 
 
 --
+-- Name: teaching_assignments pk_teaching_assignments; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.teaching_assignments
+    ADD CONSTRAINT pk_teaching_assignments PRIMARY KEY (id);
+
+
+--
 -- Name: users pk_users; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -249,6 +268,14 @@ ALTER TABLE ONLY public.refresh_sessions
 
 ALTER TABLE ONLY public.students
     ADD CONSTRAINT uq_students_user_id UNIQUE (user_id);
+
+
+--
+-- Name: teaching_assignments uq_teaching_assignments_teacher_discipline; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.teaching_assignments
+    ADD CONSTRAINT uq_teaching_assignments_teacher_discipline UNIQUE (teacher_id, discipline_id);
 
 
 --
@@ -299,6 +326,13 @@ CREATE INDEX ix_refresh_sessions_expires_at ON public.refresh_sessions USING btr
 --
 
 CREATE INDEX ix_refresh_sessions_user_id ON public.refresh_sessions USING btree (user_id);
+
+
+--
+-- Name: ix_teaching_assignments_discipline_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_teaching_assignments_discipline_id ON public.teaching_assignments USING btree (discipline_id);
 
 
 --
@@ -355,6 +389,22 @@ ALTER TABLE ONLY public.students
 
 ALTER TABLE ONLY public.teachers
     ADD CONSTRAINT fk_teachers_user_id_users FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: teaching_assignments fk_teaching_assignments_discipline_id_disciplines; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.teaching_assignments
+    ADD CONSTRAINT fk_teaching_assignments_discipline_id_disciplines FOREIGN KEY (discipline_id) REFERENCES public.disciplines(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: teaching_assignments fk_teaching_assignments_teacher_id_teachers; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.teaching_assignments
+    ADD CONSTRAINT fk_teaching_assignments_teacher_id_teachers FOREIGN KEY (teacher_id) REFERENCES public.teachers(user_id) ON DELETE RESTRICT;
 
 
 --

@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.assignments import router as assignments_router
 from app.auth import router as auth_router
 from app.config import get_settings
 from app.curriculum import router as curriculum_router
@@ -38,6 +39,7 @@ app.include_router(auth_router)
 app.include_router(students_router)
 app.include_router(curriculum_router)
 app.include_router(grades_router)
+app.include_router(assignments_router)
 app.include_router(users_router)
 
 
