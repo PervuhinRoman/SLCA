@@ -76,6 +76,23 @@ CREATE TABLE public.disciplines (
 
 
 --
+-- Name: grades; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.grades (
+    id uuid NOT NULL,
+    student_id uuid NOT NULL,
+    discipline_id uuid NOT NULL,
+    academic_year integer NOT NULL,
+    semester integer NOT NULL,
+    value integer NOT NULL,
+    CONSTRAINT ck_grades_academic_year CHECK (((academic_year >= 1) AND (academic_year <= 9998))),
+    CONSTRAINT ck_grades_semester CHECK ((semester = ANY (ARRAY[1, 2]))),
+    CONSTRAINT ck_grades_value CHECK (((value >= 2) AND (value <= 5)))
+);
+
+
+--
 -- Name: refresh_sessions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -171,6 +188,14 @@ ALTER TABLE ONLY public.disciplines
 
 
 --
+-- Name: grades pk_grades; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.grades
+    ADD CONSTRAINT pk_grades PRIMARY KEY (id);
+
+
+--
 -- Name: refresh_sessions pk_refresh_sessions; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -249,6 +274,20 @@ CREATE INDEX ix_curriculum_items_discipline_id ON public.curriculum_items USING 
 
 
 --
+-- Name: ix_grades_discipline_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_grades_discipline_id ON public.grades USING btree (discipline_id);
+
+
+--
+-- Name: ix_grades_student_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_grades_student_id ON public.grades USING btree (student_id);
+
+
+--
 -- Name: ix_refresh_sessions_expires_at; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -276,6 +315,22 @@ ALTER TABLE ONLY public.audit_logs
 
 ALTER TABLE ONLY public.curriculum_items
     ADD CONSTRAINT fk_curriculum_items_discipline_id_disciplines FOREIGN KEY (discipline_id) REFERENCES public.disciplines(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: grades fk_grades_discipline_id_disciplines; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.grades
+    ADD CONSTRAINT fk_grades_discipline_id_disciplines FOREIGN KEY (discipline_id) REFERENCES public.disciplines(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: grades fk_grades_student_id_students; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.grades
+    ADD CONSTRAINT fk_grades_student_id_students FOREIGN KEY (student_id) REFERENCES public.students(id) ON DELETE RESTRICT;
 
 
 --
