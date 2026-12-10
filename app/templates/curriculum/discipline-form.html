@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Дисциплина — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ "Изменить дисциплину" if editing else "Добавить дисциплину" }}</h1>
+  <a class="button" href="/curriculum">К учебным планам</a>
+</div>
+
+<form method="post" action="{{ request.url.path }}" class="form card">
+  <label for="discipline-name">Название</label>
+  <input id="discipline-name" name="name" value="{{ name }}" maxlength="128" required
+    {% if error %}aria-invalid="true" aria-describedby="discipline-error"{% endif %}>
+  {% if error %}<p id="discipline-error" class="field-error" role="alert">{{ error }}</p>{% endif %}
+  <div class="actions"><button type="submit" class="button primary">Сохранить</button></div>
+</form>
+{% endblock %}

@@ -10,6 +10,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.auth import router as auth_router
 from app.config import get_settings
+from app.curriculum import router as curriculum_router
 from app.db.session import get_engine
 from app.logging import configure_logging, log_failure, logger
 from app.security import Forbidden, NotAuthenticated
@@ -34,6 +35,7 @@ app = FastAPI(title="StudentLedger", docs_url=None, redoc_url=None,
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 app.include_router(auth_router)
 app.include_router(students_router)
+app.include_router(curriculum_router)
 app.include_router(users_router)
 
 

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Учебные планы — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Учебные планы</h1>
+  {% if current_user.role == "administrator" %}
+  <div class="actions">
+    {% if disciplines %}<a class="button primary" href="/curriculum/items/new">Добавить элемент плана</a>{% endif %}
+    <a class="button" href="/curriculum/disciplines/new">Добавить дисциплину</a>
+  </div>
+  {% endif %}
+</div>
+
+{% if saved %}<p class="alert success" role="status">Изменения сохранены.</p>{% endif %}
+
+{% if disciplines %}
+<form method="get" action="/curriculum" class="form card">
+  <label for="filter-discipline">Дисциплина</label>
+  <select id="filter-discipline" name="discipline_id">
+    <option value="">Все дисциплины</option>
+    {% for discipline in disciplines %}
+    <option value="{{ discipline.id }}"{% if discipline.id == selected %} selected{% endif %}>{{ discipline.name }}</option>
+    {% endfor %}
+  </select>
+  {% if invalid_selection %}<p class="field-error" role="alert">Выберите дисциплину из списка.</p>{% endif %}
+  <div class="actions"><button type="submit" class="button">Показать</button></div>
+</form>
+{% endif %}
+
+{% if items %}
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Специальность</th>
+      <th scope="col">Дисциплина</th>
+      <th scope="col">Семестр</th>
+      <th scope="col">Часы</th>
+      <th scope="col">Форма отчётности</th>
+      {% if current_user.role == "administrator" %}<th scope="col">Действия</th>{% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for item, discipline in items %}
+    <tr>
+      <td>{{ item.specialty }}</td>
+      <td>{{ discipline.name }}</td>
+      <td>{{ item.semester }}</td>
+      <td>{{ item.hours }}</td>
+      <td>{{ item.reporting_form }}</td>
+      {% if current_user.role == "administrator" %}
+      <td><a class="button" href="/curriculum/items/{{ item.id }}/edit">Изменить</a></td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% elif not invalid_selection %}
+<p class="empty">
+  {% if selected %}У выбранной дисциплины пока нет элементов плана.{% else %}Учебных планов пока нет.{% endif %}
+</p>
+{% endif %}
+
+{% if disciplines and current_user.role == "administrator" %}
+<section class="card" aria-labelledby="discipline-catalog">
+  <h2 id="discipline-catalog">Справочник дисциплин</h2>
+  <ul>
+    {% for discipline in disciplines %}
+    <li><a href="/curriculum/disciplines/{{ discipline.id }}/edit">{{ discipline.name }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

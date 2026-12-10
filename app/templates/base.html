@@ -15,6 +15,7 @@
   {% if current_user %}
   <nav class="mainnav">
     <a href="/students">Студенты</a>
+    <a href="/curriculum">Учебные планы</a>
     {% if current_user.role == "administrator" %}
     <a href="/users">Пользователи</a>
     <a href="/audit">Журнал аудита</a>

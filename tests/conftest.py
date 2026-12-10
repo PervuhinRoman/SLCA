@@ -3,6 +3,7 @@ import os
 import pytest
 from alembic.config import Config
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 from sqlalchemy.engine import make_url
 
 from alembic import command
@@ -34,9 +35,10 @@ def database(monkeypatch):
     get_settings.cache_clear()
     command.upgrade(Config("alembic.ini"), "head")
     engine = build_engine(url)
-    from sqlalchemy import text
     with engine.begin() as connection:
-        connection.execute(text("TRUNCATE refresh_sessions, audit_logs, students, teachers, users"))
+        connection.execute(text(
+            "TRUNCATE refresh_sessions, audit_logs, curriculum_items, disciplines, students, teachers, users"
+        ))
     yield engine
     engine.dispose()
 
