@@ -43,8 +43,9 @@ trap cleanup EXIT
 
 compare() {
     local left=$1 right=$2
+    local compare_sql='tar -xf -; exec python /opt/studentledger/compare_schema.py "$1" "$2"'
     tar -C "$workdir" -cf - "$left" "$right" |
-        docker run --rm -i --network none --entrypoint sh "$checker" +            -ec 'tar -xf -; exec python /opt/studentledger/compare_schema.py "$1" "$2"' compare "$left" "$right"
+        docker run --rm -i --network none --entrypoint sh "$checker" -ec "$compare_sql" compare "$left" "$right"
 }
 
 schema_dump() {
