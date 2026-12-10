@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Подсчёт студентов — StudentLedger{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Подсчёт студентов</h1>
+  <a class="button" href="/students">К списку</a>
+</div>
+
+<form method="get" action="/students/count" class="form card">
+  <label for="education_form">Форма обучения</label>
+  <select id="education_form" name="education_form" required
+          {% if invalid_form %}aria-invalid="true" aria-describedby="education-form-error"{% endif %}>
+    <option value="">Выберите форму</option>
+    {% for form in forms %}
+    <option value="{{ form }}"{% if form == education_form %} selected{% endif %}>{{ form }}</option>
+    {% endfor %}
+  </select>
+  {% if invalid_form %}
+  <p class="field-error" id="education-form-error" role="alert">Выберите форму обучения из списка.</p>
+  {% endif %}
+  <div class="actions">
+    <button class="primary" type="submit">Подсчитать</button>
+  </div>
+</form>
+
+{% if count is not none %}
+<p class="alert success" role="status">Количество студентов: <strong>{{ count }}</strong></p>
+{% endif %}
+{% endblock %}
