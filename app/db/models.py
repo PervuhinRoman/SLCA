@@ -81,6 +81,22 @@ class CurriculumItem(Base):
     reporting_form: Mapped[str] = mapped_column(String(64))
 
 
+class Grade(Base):
+    __tablename__ = "grades"
+    __table_args__ = (
+        CheckConstraint("academic_year BETWEEN 1 AND 9998", name="academic_year"),
+        CheckConstraint("semester IN (1, 2)", name="semester"),
+        CheckConstraint("value BETWEEN 2 AND 5", name="value"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    student_id: Mapped[UUID] = mapped_column(ForeignKey("students.id", ondelete="RESTRICT"), index=True)
+    discipline_id: Mapped[UUID] = mapped_column(ForeignKey("disciplines.id", ondelete="RESTRICT"), index=True)
+    academic_year: Mapped[int] = mapped_column(Integer)
+    semester: Mapped[int] = mapped_column(Integer)
+    value: Mapped[int] = mapped_column(Integer)
+
+
 class AuditLog(Base):
     __tablename__ = "audit_logs"
     __table_args__ = (
