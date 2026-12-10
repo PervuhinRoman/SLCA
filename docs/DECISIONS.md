@@ -341,3 +341,23 @@ hostname, machine-id и SSH-ключей; данные приложения TEST
 роли student. Связь 1:1 защищена ограничением PostgreSQL.
 
 Требования ТЗ: FR-14, SEC-07–10, INF-01. Миграция: `0002`.
+
+## ADR-028 — Статическая проверка SQL для ЛР8
+
+**Статус:** реализовано и проверено локально. Подключение на TeamCity впереди.
+
+Схему PostgreSQL выгружаем штатной командой `pg_dump --schema-only
+--no-owner --no-acl` и храним в `db/schema/studentledger.sql`.
+Миграции сохраняются в Alembic по SW-06. Выгрузку обновляем при изменениях
+схемы. Ревизию стенда сверяем отдельно через `alembic_version`.
+
+Для статической проверки SQL выбран pglast 6.17 с парсером PostgreSQL 16.
+Правила проекта проверяют дерево SQL и прерывают сборку при нарушении.
+Docker-контейнер анализа получает только SQL-файлы из checkout и работает
+без сети. Сервис проверки БД или доступ к БД не требуются.
+Рассмотрены Bytebase SQL Review с отдельным сервисом и Squawk, который
+ориентирован на эксплуатационную безопасность миграций PostgreSQL и имеет
+опциональные правила для триггеров и RLS.
+[pglast](https://pypi.org/project/pglast/6.17/) ·
+[Squawk](https://squawkhq.com/) ·
+[Bytebase](https://www.bytebase.com/databases/postgres/schema-migration/)

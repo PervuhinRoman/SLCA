@@ -56,7 +56,7 @@ FR-11, FR-12, FR-14. Частичный FR-13 в расчёт не входит.
 
 | ID | Кратко | Implementation | Tests |
 |---|---|---|---|
-| DATA-01, INF-01 (частично) | PK/FK, профили | Миграции `0001` и `0002`, User/Student/Teacher/AuditLog/RefreshSession | `test_database.py`, `test_users.py`; остальные сущности позже |
+| DATA-01, INF-01 (частично) | PK/FK, профили | Миграции `0001` и `0002`, User/Student/Teacher/AuditLog/RefreshSession; выгрузка в `db/schema/studentledger.sql` | `test_database.py`, `test_users.py`, локальное восстановление схемы; остальные сущности позже |
 | DATA-02 | Grade только для существующих Student/Discipline | TBD | TBD |
 | DATA-03 | Ссылочная целостность | FK RESTRICT, уникальная User–Student 1:1 | `test_database.py`: отсутствующий User, запрет удаления/дубликатов |
 | DATA-04 | Persistence после рестарта | Compose-том `studentledger_pgdata`; entrypoint с миграциями | `04`–`08`, `12` evidence: данные после `down/up` и перезагрузки ВМ |
