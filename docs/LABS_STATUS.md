@@ -9,7 +9,7 @@
 | LR5 | Непрерывная доставка | DONE | Редактирование студента (APP-04), PR #8, feature-сборка #5, dev-сборка #6 с автодеплоем STAGE; проверено редактирование и аудит; отчёт `docs/reports/ЛР5, Гурьев Сергей, 241-3211.docx` создан и проверен 04.12.2026 |
 | LR6 | Статический анализ | DONE | Ruff, Bandit и detect-secrets в TeamCity; успешная сборка #8 и падения #9/#10/#12; отчёт `docs/reports/ЛР6, Гурьев Сергей, 241-3211.docx` создан и проверен 08.12.2026 |
 | LR7 | Автоматизированное тестирование | IN_PROGRESS | APP-05, 63 теста (6/14 FR, 42,9%), шаг pytest в TeamCity; feature #19, dev #20 и prod #21 успешны, demo #14 упала; STAGE обновлён (0002); осталось отчёт |
-| LR8 | Миграции БД | IN_PROGRESS | APP-06 слит через [PR № 16](https://github.com/PervuhinRoman/SLCA/pull/16). TeamCity № 22 — SUCCESS, 67 тестов. Выгрузка `0002` и SQL-анализ проверены локально. Ожидаются STAGE, подключение проверки в TeamCity, миграции и PROD pipeline |
+| LR8 | Миграции БД | IN_PROGRESS | APP-06 проверен на STAGE после [PR № 16](https://github.com/PervuhinRoman/SLCA/pull/16) и сборки dev № 23. Выгрузка `0002` и контейнерный SQL-анализ проверены. Миграции и PROD pipeline впереди |
 
 ## Правило статусов
 
