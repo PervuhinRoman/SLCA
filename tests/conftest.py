@@ -37,7 +37,8 @@ def database(monkeypatch):
     engine = build_engine(url)
     with engine.begin() as connection:
         connection.execute(text(
-            "TRUNCATE refresh_sessions, audit_logs, grades, curriculum_items, disciplines, students, teachers, users"
+            "TRUNCATE refresh_sessions, audit_logs, teaching_assignments, grades, curriculum_items, "
+            "disciplines, students, teachers, users"
         ))
     yield engine
     engine.dispose()
