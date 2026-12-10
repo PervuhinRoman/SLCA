@@ -39,7 +39,7 @@ def assignment_list(request: Request, user: User = Depends(administrator), db: S
 @router.post("")
 def add_assignment(
     request: Request, teacher_id: UUID = Form(), discipline_id: UUID = Form(),
-    user: User = Depends(administrator), db: Session = Depends(get_db),
+    user: User = Depends(administrator), db: Session = Depends(get_db, scope="function"),
 ):
     teacher = db.get(User, teacher_id, with_for_update=True)
     if teacher is None or teacher.role != "teacher" or db.get(Teacher, teacher_id) is None:
@@ -62,7 +62,9 @@ def add_assignment(
 
 
 @router.post("/{assignment_id:uuid}/remove")
-def remove_assignment(assignment_id: UUID, user: User = Depends(administrator), db: Session = Depends(get_db)):
+def remove_assignment(
+    assignment_id: UUID, user: User = Depends(administrator), db: Session = Depends(get_db, scope="function"),
+):
     assignment = db.get(TeachingAssignment, assignment_id, with_for_update=True)
     if assignment is None:
         raise HTTPException(status_code=404)
