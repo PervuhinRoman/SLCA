@@ -1,11 +1,13 @@
 from uuid import uuid4
 
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from app.db.models import AuditLog, Discipline, Grade, Student, Teacher, TeachingAssignment, User
 from app.db.session import transaction
+from app.main import app
 from app.security import hash_password
 
 pytestmark = pytest.mark.integration
@@ -131,7 +133,21 @@ def test_assignments_control_teacher_read_create_and_edit(client, database, jour
     assert client.post(own_url, data={"value": 3}, follow_redirects=False).status_code == 303
 
     sign_in(client, "admin-journal")
-    assert client.post(remove_url, follow_redirects=False).status_code == 303
+
+    async def observe_revoke_response(scope, receive, send):
+        async def send_with_commit_check(message):
+            if message["type"] == "http.response.start" and message["status"] == 303:
+                with transaction(database) as db:
+                    assert db.get(TeachingAssignment, assignment_id) is None
+            await send(message)
+
+        await app(scope, receive, send_with_commit_check)
+
+    observer = TestClient(observe_revoke_response, cookies=client.cookies)
+    try:
+        assert observer.post(remove_url, follow_redirects=False).status_code == 303
+    finally:
+        observer.close()
     client.cookies.clear()
     client.cookies.set("access_token", token)
     assert own_url not in client.get("/grades").text
